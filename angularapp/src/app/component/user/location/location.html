@@ -1,0 +1,63 @@
+<div class="user-location-container">
+  <h2>My Locations</h2>
+  <form (ngSubmit)="addLocation()" #locationForm="ngForm">
+    <div class="form-group">
+      <label for="name">Name:</label>
+      <input id="name" [(ngModel)]="location.name" name="name" required />
+    </div>
+    <div class="form-group">
+      <label for="roadName">Road Name:</label>
+      <input id="roadName" [(ngModel)]="location.roadName" name="roadName" required />
+    </div>
+    <div class="form-group">
+      <label for="latitude">Latitude:</label>
+      <input id="latitude" type="number" [(ngModel)]="location.latitude" name="latitude" />
+    </div>
+    <div class="form-group">
+      <label for="longitude">Longitude:</label>
+      <input id="longitude" type="number" [(ngModel)]="location.longitude" name="longitude" />
+    </div>
+    <div class="form-group">
+      <label for="description">Description:</label>
+      <textarea id="description" [(ngModel)]="location.description" name="description"></textarea>
+    </div>
+    <button type="submit" [disabled]="!locationForm.form.valid">Add Location</button>
+  </form>
+  <div class="location-list">
+    <h3>Saved Locations</h3>
+    <ul>
+      <li *ngFor="let loc of locations">{{ loc.name }} - {{ loc.roadName }}</li>
+    </ul>
+    <div *ngIf="locations.length === 0" class="no-locations">No locations saved yet.</div>
+  </div>
+</div>
+<div class="user-location-map-container">
+  <div class="location-map-toolbar">
+    <input type="text" placeholder="Search for street, neighborhood, or landmark..." [(ngModel)]="searchQuery" name="searchQuery" />
+    <button (click)="searchLocation()">Search</button>
+    <label>Time-lapse:
+      <select [(ngModel)]="selectedTime" name="selectedTime">
+        <option value="now">Now</option>
+        <option value="8am">8 AM</option>
+        <option value="yesterday">Yesterday</option>
+      </select>
+    </label>
+  </div>
+  <div class="location-map-placeholder">
+    [Interactive Map Placeholder]
+    <div class="map-legend">
+      <span class="legend green"></span> Light
+      <span class="legend yellow"></span> Moderate
+      <span class="legend red"></span> Heavy
+    </div>
+    <div class="map-markers">
+      <span class="incident-marker">[Incident]</span>
+      <span class="alert-marker">[Alert]</span>
+      <span class="camera-marker" (click)="openCameraFeed()">[Camera]</span>
+    </div>
+  </div>
+  <div *ngIf="showCameraFeed" class="camera-feed-popup">
+    <button class="close-btn" (click)="showCameraFeed = false">&times;</button>
+    <div>[Live Camera Feed]</div>
+  </div>
+</div>

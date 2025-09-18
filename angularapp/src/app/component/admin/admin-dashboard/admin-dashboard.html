@@ -1,0 +1,77 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1 class="dashboard-title">Admin Dashboard</h1>
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+  <p class="dashboard-subtitle">
+    This is the main landing page for administrators.
+  </p>
+
+  <!-- KPI Grid -->
+  <div class="kpi-grid">
+    <div class="kpi-card" (click)="viewIncidents()" style="cursor: pointer;">
+      <h2>{{ activeIncidents }}</h2>
+      <p>Active Incidents</p>
+    </div>
+    <div class="kpi-card" (click)="viewVehicles()" style="cursor: pointer;">
+      <h2>{{ totalVehicles }}</h2>
+      <p>Total Vehicles (24h)</p>
+    </div>
+    <div class="kpi-card" (click)="viewSensors()" style="cursor: pointer;">
+      <h2>{{ onlineSensors }}/{{ totalSensors }}</h2>
+      <p>Online Sensors</p>
+    </div>
+    <div class="kpi-card" (click)="viewLocations()" style="cursor: pointer;">
+      <h2>{{ totalLocations }}</h2>
+      <p>Total Locations</p>
+    </div>
+    <div class="kpi-card" (click)="viewAlerts()" style="cursor: pointer;">
+      <h2>{{ alertsLastHour }}</h2>
+      <p>Alerts in Last Hour</p>
+    </div>
+    
+    <div class="kpi-card" (click)="viewUsers()" style="cursor: pointer;">
+      <h2>{{ newUsers }}</h2>
+      <p>New Users</p>
+    </div>
+  </div>
+
+  <!-- Quick Links -->
+  <div class="quick-links">
+    <button (click)="viewAlerts()">Acknowledge New Alerts</button>
+    <button (click)="createIncident()">Create New Incident</button>
+    <button (click)="addNewUser()">Add New User</button>
+  </div>
+
+  <!-- Charts Section (Placeholders) -->
+  <div class="charts-section">
+    <div class="chart-card">
+      <h3>Alerts by Type</h3>
+      <div class="chart-placeholder">[Pie Chart Here]</div>
+    </div>
+    <div class="chart-card">
+      <h3>Traffic Flow Trend</h3>
+      <div class="chart-placeholder">[Line Chart Here]</div>
+    </div>
+  </div>
+
+  <!-- System Health -->
+  <div class="system-health">
+    <h3>System Health</h3>
+    <ul>
+      <li>Sensors: 95% Online</li>
+      <li>Database: Healthy</li>
+      <li>Server Uptime: 99.9%</li>
+    </ul>
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="recent-activity">
+    <h3>Recent Activity</h3>
+    <ul>
+      <li *ngFor="let log of recentActivity">
+        <strong>{{ log.message }}</strong> - <span>{{ log.time }}</span>
+      </li>
+    </ul>
+  </div>
+</div>

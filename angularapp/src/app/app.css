@@ -1,0 +1,43 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #1976d2 0%, #e53935 100%);
+  min-height: 100vh;
+}
+
+app-root, .app-root {
+  display: block;
+  min-height: 100vh;
+}
+
+/* General container styling */
+.container, .main-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* Hide scrollbars for a cleaner look */
+::-webkit-scrollbar {
+  width: 8px;
+  background: #e3f2fd;
+}
+::-webkit-scrollbar-thumb {
+  background: #1976d2;
+  border-radius: 4px;
+}
+
+/* Utility classes */
+.text-center { text-align: center; }
+.text-blue { color: #1976d2; }
+.text-red { color: #e53935; }
+.bg-blue { background: #1976d2; color: #fff; }
+.bg-red { background: #e53935; color: #fff; }
+
+/* Responsive */
+@media (max-width: 700px) {
+  .container, .main-container {
+    padding: 1rem 0.3rem;
+  }
+}

@@ -1,0 +1,66 @@
+<div class="user-vehicle-container">
+  <h2>My Vehicles</h2>
+  <form (ngSubmit)="addVehicle()" #vehicleForm="ngForm">
+    <div class="form-group">
+      <label for="plate">License Plate:</label>
+      <div class="input-wrapper">
+        <span class="input-icon">🏷️</span>
+        <input type="text" id="plate" [(ngModel)]="vehicle.plateNumber" name="plate" placeholder="e.g., ABC123" required />
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="type">Vehicle Type:</label>
+      <div class="input-wrapper">
+        <span class="input-icon">🚗</span>
+        <input type="text" id="type" [(ngModel)]="vehicle.vehicleType" name="type" placeholder="e.g., Sedan, Truck" required />
+      </div>
+    </div>
+    <button type="submit" [disabled]="!vehicleForm.form.valid">Add Vehicle</button>
+  </form>
+  <div class="vehicle-list">
+    <h3>Registered Vehicles</h3>
+    <div class="vehicles-grid">
+      <div *ngFor="let v of vehicles" class="vehicle-card">
+        <div class="vehicle-icon">🚗</div>
+        <div class="vehicle-info">
+          <h4>{{ v.plateNumber }}</h4>
+          <p>{{ v.vehicleType }}</p>
+        </div>
+        <button class="remove-btn" (click)="removeVehicle(v)">Remove</button>
+      </div>
+      <div *ngIf="vehicles.length === 0" class="no-vehicles">No vehicles registered yet. Add one above!</div>
+    </div>
+  </div>
+</div>
+<div class="user-vehicle-dashboard-container">
+  <header class="dashboard-header">
+    <h2>Traffic Volume Dashboard</h2>
+    <p>Monitor vehicle traffic and analytics in real-time.</p>
+  </header>
+  <div class="vehicle-metrics">
+    <div class="metric-card">
+      <div class="metric-icon">🚗</div>
+      <div class="metric-title">Live Vehicle Count</div>
+      <div class="metric-value">{{ liveVehicleCount }}</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon">⚡</div>
+      <div class="metric-title">Average Speed</div>
+      <div class="metric-value">{{ avgSpeed }} km/h</div>
+    </div>
+  </div>
+  <div class="vehicle-analytics">
+    <div class="analytics-graph">
+      <h3>Hourly/Daily Trends</h3>
+      <div class="line-graph-placeholder">📈 Line Graph Placeholder</div>
+    </div>
+    <div class="analytics-pie">
+      <h3>Vehicle Type Breakdown</h3>
+      <div class="pie-chart-placeholder">🛻 Pie Chart Placeholder</div>
+    </div>
+  </div>
+  <div class="speed-hotspots">
+    <h3>Speeding Hotspots</h3>
+    <div class="hotspot-map-placeholder">📍 Map/List of Hotspots Placeholder</div>
+  </div>
+</div>

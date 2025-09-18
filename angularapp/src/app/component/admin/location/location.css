@@ -1,0 +1,96 @@
+/* =============================
+   Location Page Styling
+   ============================= */
+.location-container {
+  display: flex;
+  flex-direction: column;
+  background-color: #007bff;
+  color: white;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.page-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.filter-bar {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.filter-bar button {
+  background: white;
+  color: #007bff;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.filter-bar button.active {
+  background: #0056b3;
+  color: white;
+}
+
+.map-view {
+  background: rgba(255, 255, 255, 0.2);
+  text-align: center;
+  padding: 2rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.location-sidebar {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 1rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.location-sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.location-sidebar li {
+  cursor: pointer;
+  padding: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.location-sidebar li:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.add-btn {
+  background: #0056b3;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.details-panel {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 1rem;
+  border-radius: 10px;
+  margin-top: 1rem;
+}
+
+.details-panel .actions button {
+  background: white;
+  color: #007bff;
+  border: none;
+  padding: 5px 10px;
+  margin: 0 5px;
+  border-radius: 6px;
+  cursor: pointer;
+}

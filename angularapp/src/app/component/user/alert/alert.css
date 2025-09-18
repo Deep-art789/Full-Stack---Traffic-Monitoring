@@ -1,0 +1,43 @@
+.user-alerts-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: #37a5d4;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+.user-alerts-container h2 {
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.alert-item {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  font-size: 1rem;
+}
+
+.alert-type {
+  font-weight: bold;
+  color: #d9534f;
+  margin-right: 0.5rem;
+}
+
+.alert-message {
+  flex: 1;
+  margin-right: 0.5rem;
+}
+
+.alert-date {
+  color: #342626;
+  font-size: 0.95em;
+}
+
+.no-alerts {
+  color: #888;
+  text-align: center;
+  margin-top: 1.5rem;
+}

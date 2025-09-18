@@ -1,0 +1,119 @@
+<div class="vehicle-container">
+  <div class="vehicle-header">
+    <div>
+      <div class="page-title">Admin Vehicle Management</div>
+      <div class="page-subtitle">Monitor and manage all registered vehicles in the system</div>
+    </div>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <input type="text" [(ngModel)]="searchTerm" placeholder="Search vehicles by plate, type, or location..." />
+  </div>
+
+  <!-- Analytics Dashboard -->
+  <div class="analytics-dashboard">
+    <div class="chart-placeholder">
+      <h3>{{ activeCount }}</h3>
+      <p>Active Vehicles</p>
+    </div>
+    <div class="chart-placeholder">
+      <h3>{{ flaggedCount }}</h3>
+      <p>Flagged Vehicles</p>
+    </div>
+  </div>
+
+  <!-- Vehicle Table -->
+  <div class="vehicle-table-container">
+    <table class="vehicle-table">
+      <thead>
+        <tr>
+          <th>Plate Number</th>
+          <th>Type</th>
+          <th>Last Seen</th>
+          <th>Location</th>
+          <th>Status</th>
+          <th>Violations</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let vehicle of filteredVehicles">
+          <td>{{ vehicle.plateNumber || 'N/A' }}</td>
+          <td>{{ vehicle.vehicleType }}</td>
+          <td>{{ vehicle.timestamp | date:'short' }}</td>
+          <td>{{ vehicle.location.name }}</td>
+          <td>{{ vehicle.status }}</td>
+          <td>{{ vehicle.violations?.join(', ') || 'None' }}</td>
+          <td>
+            <button class="view-btn" (click)="viewVehicleDetails(vehicle)">View</button>
+            <button class="remove-btn" (click)="removeVehicle(vehicle)">Remove</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Add Vehicle Button -->
+  <div class="add-vehicle">
+    <button (click)="openAddModal()">Add New Vehicle</button>
+  </div>
+
+  <!-- Add Vehicle Modal -->
+  <div *ngIf="showAddModal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Add New Vehicle</h2>
+        <button class="close-btn" (click)="closeAddModal()">×</button>
+      </div>
+      <div class="modal-content">
+        <input type="text" [(ngModel)]="newVehicle.plateNumber" name="plateNumber" placeholder="Plate Number" required />
+        <input type="text" [(ngModel)]="newVehicle.vehicleType" name="vehicleType" placeholder="Vehicle Type" required />
+        <input type="text" [(ngModel)]="newVehicle.location.name" name="locationName" placeholder="Location Name" />
+        <select [(ngModel)]="newVehicle.status">
+          <option value="">Select Status</option>
+          <option value="Active">Active</option>
+          <option value="Flagged">Flagged</option>
+        </select>
+        <div class="violations-section">
+          <input type="text" [(ngModel)]="currentViolation" placeholder="Enter a violation" />
+          <button (click)="addViolation()" [disabled]="!currentViolation.trim()">Add Violation</button>
+          <ul *ngIf="violationsList.length > 0">
+            <li *ngFor="let violation of violationsList; let i = index">
+              {{ violation }}
+              <button (click)="removeViolation(i)">Remove</button>
+            </li>
+          </ul>
+        </div>
+        <div class="modal-actions">
+          <button class="cancel-btn" (click)="closeAddModal()">Cancel</button>
+          <button class="save-btn" (click)="saveVehicle()">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Details Modal -->
+  <div *ngIf="selectedVehicle">
+    <div class="details-overlay" (click)="closeVehicleDetails()"></div>
+    <div class="details-panel open">
+      <div class="details-header">
+        <h2>{{ selectedVehicle.plateNumber }} Details</h2>
+        <button class="close-btn" (click)="closeVehicleDetails()">×</button>
+      </div>
+
+      <div class="details-content">
+        <p><strong>Type:</strong> {{ selectedVehicle.vehicleType }}</p>
+        <p><strong>Last Seen:</strong> {{ selectedVehicle.lastSeen }}</p>
+        <p><strong>Location:</strong> {{ selectedVehicle.location.name || 'N/A' }}</p>
+        <p><strong>Status:</strong> {{ selectedVehicle.status }}</p>
+        <p><strong>Violations:</strong> {{ selectedVehicle.violations?.join(', ') || 'None' }}</p>
+
+        <div class="details-actions">
+          <button class="remove-btn" (click)="removeVehicle(selectedVehicle)">Remove Vehicle</button>
+          <button class="close-btn" (click)="closeVehicleDetails()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

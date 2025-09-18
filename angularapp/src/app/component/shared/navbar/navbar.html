@@ -1,0 +1,20 @@
+<nav class="main-navbar">
+  <div class="navbar-logo">
+    <a routerLink="/">TrafficSense</a>
+  </div>
+  <ul class="navbar-links">
+    <li><a routerLink="/dashboard" routerLinkActive="active">User Dashboard</a></li>
+    <li><a routerLink="/user-profile" routerLinkActive="active">User Profile</a></li>
+    <li><a routerLink="/location" routerLinkActive="active">Map</a></li>
+    <li><a routerLink="/incident" routerLinkActive="active">Incidents</a></li>
+    <li><a routerLink="/alert" routerLinkActive="active">Alerts</a></li>
+    <li><a routerLink="/user-vehicle" routerLinkActive="active">Vehicles</a></li>
+    <li><a routerLink="/profile" routerLinkActive="active">Profile</a></li>
+    <li><a routerLink="/admin-dashboard" routerLinkActive="active">Admin Dashboard</a></li>
+    <li><a routerLink="/login" routerLinkActive="active">Login</a></li>
+    <li><a routerLink="/signup" routerLinkActive="active">Sign Up</a></li>
+  </ul>
+  <div class="navbar-actions">
+    <button (click)="logout()">Logout</button>
+  </div>
+</nav>

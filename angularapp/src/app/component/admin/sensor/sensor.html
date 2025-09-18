@@ -1,0 +1,160 @@
+<div class="sensor-container">
+  <h1 class="page-title">Sensors</h1>
+  <p class="page-subtitle">Manage and monitor the health of all sensors in the system.</p>
+
+  <!-- Error Message -->
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="loading" class="loading">Loading sensors...</div>
+
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <input type="text" placeholder="Search sensors by ID, location, type, or status" [(ngModel)]="searchTerm" />
+  </div>
+
+  <!-- Sensor Table -->
+  <table class="sensor-table" *ngIf="!loading && !error">
+    <thead>
+      <tr>
+        <th>Sensor ID</th>
+        <th>Location</th>
+        <th>Type</th>
+        <th>Status</th>
+        <th>Installation Date</th>
+        <th>Last Maintenance</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let sensor of filteredSensors">
+        <td>{{ sensor.sensorId }}</td>
+        <td>{{ sensor.location.name }}</td>
+        <td>{{ sensor.type }}</td>
+        <td>{{ sensor.status }}</td>
+        <td>{{ sensor.installationDate }}</td>
+        <td>{{ sensor.lastMaintenanceDate }}</td>
+        <td>
+          <button (click)="viewDetails(sensor)">View</button>
+          <button (click)="editSensorInPlace(sensor)">Edit</button>
+          <button (click)="deleteSensor(sensor.sensorId)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Sensor Details Panel -->
+  <div class="details-panel" *ngIf="selectedSensor">
+    <div class="details-header">
+      <h2>Sensor {{ selectedSensor.sensorId }} Details</h2>
+      <button class="close-btn" (click)="closeDetails()">X</button>
+    </div>
+
+    <div class="details-content">
+      <div *ngIf="!editing; else editForm">
+        <p><strong>Location:</strong> {{ selectedSensor.location.name }}</p>
+        <p><strong>Type:</strong> {{ selectedSensor.type }}</p>
+        <p><strong>Status:</strong> {{ selectedSensor.status }}</p>
+        <p><strong>Installation Date:</strong> {{ selectedSensor.installationDate }}</p>
+        <p><strong>Last Maintenance Date:</strong> {{ selectedSensor.lastMaintenanceDate }}</p>
+
+        <!-- Placeholder for graphs & error logs -->
+        <div class="graph-placeholder">[Historical Performance Graphs]</div>
+        <div class="log-placeholder">[Error Logs]</div>
+
+        <div class="details-actions">
+          <button (click)="editSensorInPlace(selectedSensor)">Edit</button>
+          <button (click)="deleteSensor(selectedSensor.sensorId)">Delete</button>
+          <button (click)="closeDetails()">Close</button>
+        </div>
+      </div>
+
+      <ng-template #editForm>
+        <div class="edit-form">
+          <div class="form-group">
+            <label>Location</label>
+            <select [(ngModel)]="editSensor.location" name="location">
+              <option *ngFor="let loc of locations" [value]="loc">{{ loc.name }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Type</label>
+            <input [(ngModel)]="editSensor.type" name="type" />
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select [(ngModel)]="editSensor.status" name="status">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Installation Date</label>
+            <input type="date" [(ngModel)]="editSensor.installationDate" name="installationDate" />
+          </div>
+          <div class="form-group">
+            <label>Last Maintenance Date</label>
+            <input type="date" [(ngModel)]="editSensor.lastMaintenanceDate" name="lastMaintenanceDate" />
+          </div>
+          <div class="form-actions">
+            <button (click)="saveEdit()">Save</button>
+            <button (click)="closeDetails()">Cancel</button>
+          </div>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+
+  <!-- Add Sensor Button -->
+  <div class="add-sensor">
+    <button (click)="addSensor()">+ Add New Sensor</button>
+  </div>
+
+  <!-- Add Sensor Modal -->
+  <div class="modal" *ngIf="showAddModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Add New Sensor</h2>
+        <button class="close-modal" (click)="closeAddModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="newLocation">Location</label>
+          <select id="newLocation" [(ngModel)]="newSensor.location" name="location" required>
+            <option value="">Select Location</option>
+            <option *ngFor="let loc of locations" [ngValue]="loc">{{ loc.name }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="newType">Type</label>
+          <select id="newType" [(ngModel)]="newSensor.type" name="type" required>
+            <option value="">Select Type</option>
+            <option value="Speed">Speed</option>
+            <option value="Traffic">Traffic</option>
+            <option value="Camera">Camera</option>
+            <option value="CCTV">CCTV</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="newStatus">Status</label>
+          <select id="newStatus" [(ngModel)]="newSensor.status" name="status">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="newInstallationDate">Installation Date</label>
+          <input type="date" id="newInstallationDate" [(ngModel)]="newSensor.installationDate" name="installationDate" />
+        </div>
+        <div class="form-group">
+          <label for="newLastMaintenanceDate">Last Maintenance Date</label>
+          <input type="date" id="newLastMaintenanceDate" [(ngModel)]="newSensor.lastMaintenanceDate" name="lastMaintenanceDate" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" (click)="closeAddModal()">Cancel</button>
+        <button class="btn-primary" (click)="saveNewSensor()">Add Sensor</button>
+      </div>
+    </div>
+  </div>
+</div>

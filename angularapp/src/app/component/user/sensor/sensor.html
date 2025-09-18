@@ -1,0 +1,67 @@
+<div class="sensor-container">
+  <h1 class="page-title">Sensors</h1>
+  <p class="page-subtitle">View sensors deployed across locations.</p>
+
+  <!-- Error Message -->
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="loading" class="loading">Loading sensors...</div>
+
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <input type="text" placeholder="Search sensors by ID, location, type, or status" [(ngModel)]="searchTerm" />
+  </div>
+
+  <!-- Sensor Table -->
+  <table class="sensor-table" *ngIf="!loading && !error">
+    <thead>
+      <tr>
+        <th>Sensor ID</th>
+        <th>Location</th>
+        <th>Type</th>
+        <th>Status</th>
+        <th>Installation Date</th>
+        <th>Last Maintenance</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let sensor of filteredSensors">
+        <td>{{ sensor.sensorId }}</td>
+        <td>{{ sensor.location.name }}</td>
+        <td>{{ sensor.type }}</td>
+        <td>{{ sensor.status }}</td>
+        <td>{{ sensor.installationDate }}</td>
+        <td>{{ sensor.lastMaintenanceDate }}</td>
+        <td>
+          <button (click)="viewDetails(sensor)">View</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Sensor Details Panel -->
+  <div class="details-panel" *ngIf="selectedSensor">
+    <div class="details-header">
+      <h2>Sensor {{ selectedSensor.sensorId }} Details</h2>
+      <button class="close-btn" (click)="closeDetails()">X</button>
+    </div>
+
+    <div class="details-content">
+      <p><strong>Location:</strong> {{ selectedSensor.location.name }}</p>
+      <p><strong>Type:</strong> {{ selectedSensor.type }}</p>
+      <p><strong>Status:</strong> {{ selectedSensor.status }}</p>
+      <p><strong>Installation Date:</strong> {{ selectedSensor.installationDate }}</p>
+      <p><strong>Last Maintenance Date:</strong> {{ selectedSensor.lastMaintenanceDate }}</p>
+
+      <!-- Placeholder for graphs & error logs -->
+      <div class="graph-placeholder">[Historical Performance Graphs]</div>
+      <div class="log-placeholder">[Error Logs]</div>
+
+      <div class="details-actions">
+        <button (click)="closeDetails()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,121 @@
+<div class="users-container">
+  <!-- Header with Stats -->
+  <header class="users-header">
+    <div class="header-content">
+      <h1>User Management</h1>
+      <p>Monitor, add, and manage user accounts and sessions.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3>{{ totalUsers }}</h3>
+        <p>Total Users</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Add New User Form -->
+  <div class="form-section">
+    <h2>Add New User</h2>
+    <form (ngSubmit)="addUser()" #userForm="ngForm" class="add-user-form">
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input type="text" id="name" [(ngModel)]="newUser.name" name="name" required />
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" [(ngModel)]="newUser.email" name="email" required />
+      </div>
+      <div class="form-group">
+        <label for="role">Role</label>
+        <select id="role" [(ngModel)]="newUser.role" name="role" required>
+          <option value="User">User</option>
+          <option value="Admin">Admin</option>
+          <option value="Moderator">Moderator</option>
+        </select>
+      </div>
+      <button type="submit" [disabled]="!userForm.form.valid" class="btn-primary">Add User</button>
+    </form>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-section">
+    <input 
+      type="text" 
+      placeholder="Search users by ID, name, email, or role..." 
+      [(ngModel)]="searchTerm" 
+      class="search-input"
+    />
+  </div>
+
+  <!-- Users Table -->
+  <div class="table-container">
+    <table class="users-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Role</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of filteredUsers; let i = index" [class]="i % 2 === 0 ? 'even-row' : 'odd-row'" (click)="viewUser(user)" style="cursor: pointer;">
+          <td>{{ user.userid }}</td>
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.phoneNumber }}</td>
+          <td><span class="role-badge" [class]="user.role.toLowerCase()">{{ user.role }}</span></td>
+          <td>
+            <button class="action-btn view" title="View Details" (click)="viewUser(user); $event.stopPropagation()">👁️</button>
+            <button class="action-btn edit" title="Edit User" (click)="startEdit(user); $event.stopPropagation()">✏️</button>
+            <button class="action-btn remove" title="Remove User" (click)="removeUser(user.userid); $event.stopPropagation()">🗑️</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- User Details Modal -->
+  <div class="modal" *ngIf="selectedUser">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>{{ editing ? 'Edit ' + selectedUser.name : selectedUser.name + '\'s Details' }}</h2>
+        <button class="close-modal" (click)="closeDetails()">×</button>
+      </div>
+      <div class="modal-body">
+        <div *ngIf="!editing; else editForm">
+          <p><strong>ID:</strong> {{ selectedUser.userid }}</p>
+          <p><strong>Name:</strong> {{ selectedUser.name }}</p>
+          <p><strong>Email:</strong> {{ selectedUser.email }}</p>
+          <p><strong>Phone Number:</strong> {{ selectedUser.phoneNumber }}</p>
+          <p><strong>Role:</strong> {{ selectedUser.role }}</p>
+        </div>
+        <ng-template #editForm>
+          <div class="form-group">
+            <label for="editName">Name</label>
+            <input type="text" id="editName" [(ngModel)]="editUser.name" name="editName" required />
+          </div>
+          <div class="form-group">
+            <label for="editEmail">Email</label>
+            <input type="email" id="editEmail" [(ngModel)]="editUser.email" name="editEmail" required />
+          </div>
+          <div class="form-group">
+            <label for="editRole">Role</label>
+            <select id="editRole" [(ngModel)]="editUser.role" name="editRole" required>
+              <option value="User">User</option>
+              <option value="Admin">Admin</option>
+              <option value="Moderator">Moderator</option>
+            </select>
+          </div>
+        </ng-template>
+      </div>
+      <div class="modal-footer">
+        <button *ngIf="!editing" class="btn-secondary" (click)="closeDetails()">Close</button>
+        <button *ngIf="editing" class="btn-secondary" (click)="closeDetails()">Cancel</button>
+        <button *ngIf="editing" class="btn-primary" (click)="saveEdit()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+</div>

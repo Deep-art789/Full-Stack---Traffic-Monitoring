@@ -1,0 +1,157 @@
+<div class="incident-container">
+  <header class="page-header">
+    <h1 class="page-title">Incidents Management</h1>
+    <p class="page-subtitle">Command center for managing major traffic events.</p>
+  </header>
+
+  <!-- Add New Incident Form -->
+  <div class="add-incident-form">
+    <h3>Add New Incident</h3>
+    <form (ngSubmit)="addIncident()" #addForm="ngForm">
+      <div class="form-group">
+        <label>Type</label>
+        <input type="text" [(ngModel)]="newIncident.type" name="type" required />
+      </div>
+      <div class="form-group">
+        <label>Location</label>
+        <select [(ngModel)]="newIncident.selectedLocation" name="selectedLocation" required>
+          <option value="">Select Location</option>
+          <option *ngFor="let loc of locations" [value]="loc">{{ loc.name }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Reported By</label>
+        <select [(ngModel)]="newIncident.reportedBy" name="reportedBy" required>
+          <option value="">Select User</option>
+          <option *ngFor="let user of users" [value]="user">{{ user.name }} ({{ user.email }})</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Severity</label>
+        <select [(ngModel)]="newIncident.severity" name="severity">
+          <option>Low</option>
+          <option>Medium</option>
+          <option>High</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Status</label>
+        <select [(ngModel)]="newIncident.status" name="status">
+          <option>Active</option>
+          <option>Resolved</option>
+        </select>
+      </div>
+      <button type="submit" [disabled]="!addForm.form.valid">Create Incident</button>
+    </form>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <input type="text" placeholder="Search incidents by ID, title, or location" [(ngModel)]="searchTerm" />
+  </div>
+
+  <!-- Incident Table -->
+  <table class="incident-table">
+    <thead>
+      <tr>
+        <th>Incident ID</th>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Location</th>
+        <th>Timestamp</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let incident of filteredIncidents" [ngClass]="'status-' + incident.status.toLowerCase()">
+        <td>{{ incident.incidentId }}</td>
+        <td>{{ incident.type }}</td>
+        <td><span class="status-badge" [ngClass]="'status-' + incident.status.toLowerCase()">{{ incident.status }}</span></td>
+        <td>{{ $any(incident.location).name || 'N/A' }}</td>
+        <td>{{ incident.timestamp }}</td>
+        <td>
+          <button class="btn-view" (click)="viewDetails(incident)">View</button>
+          <button class="btn-remove" (click)="removeIncident(incident.incidentId)">Remove</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Incident Details Side Panel -->
+  <div class="details-panel" *ngIf="selectedIncident">
+    <div class="details-header">
+      <h2>{{ selectedIncident.type }}</h2>
+      <button class="close-btn" (click)="closeDetails()">×</button>
+    </div>
+
+    <form *ngIf="editing" #editForm="ngForm" (ngSubmit)="saveEdit()">
+      <div class="form-group">
+        <label>Type</label>
+        <input type="text" [(ngModel)]="editIncident.type" name="type" required />
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <input type="text" [(ngModel)]="editIncident.description" name="description" required />
+      </div>
+      <div class="form-group">
+        <label>Location</label>
+        <select [(ngModel)]="editIncident.selectedLocation" name="selectedLocation" required>
+          <option value="">Select Location</option>
+          <option *ngFor="let loc of locations" [value]="loc">{{ loc.name }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Reported By</label>
+        <select [(ngModel)]="editIncident.reportedBy" name="reportedBy" required>
+          <option value="">Select User</option>
+          <option *ngFor="let user of users" [value]="user">{{ user.name }} ({{ user.email }})</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Severity</label>
+        <select [(ngModel)]="editIncident.severity" name="severity">
+          <option>Low</option>
+          <option>Medium</option>
+          <option>High</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Status</label>
+        <select [(ngModel)]="editIncident.status" name="status">
+          <option>Active</option>
+          <option>Resolved</option>
+        </select>
+      </div>
+      <button type="submit" [disabled]="!editForm.form.valid">Save Changes</button>
+      <button type="button" (click)="editing = false">Cancel</button>
+    </form>
+
+    <div *ngIf="!editing">
+      <div class="details-section">
+        <h3 data-icon="ℹ️">Incident Details</h3>
+        <p><strong>Description:</strong> {{ selectedIncident.description }}</p>
+        <p><strong>Location:</strong> {{ selectedIncident.location.name }}</p>
+        <p><strong>Reported By:</strong> {{ selectedIncident.reportedBy?.name || 'N/A' }} ({{ selectedIncident.reportedBy?.email || 'N/A' }})</p>
+        <p><strong>Severity:</strong> {{ selectedIncident.severity }}</p>
+        <p><strong>Status:</strong> {{ selectedIncident.status }}</p>
+        <p><strong>Timestamp:</strong> {{ selectedIncident.timestamp | date:'short' }}</p>
+      </div>
+
+      <div class="details-section">
+        <h3 data-icon="⚠️">Impact Assessment</h3>
+        <p>Impact: {{ selectedIncident.severity }}</p>
+      </div>
+
+      <!-- Placeholder for Visuals -->
+      <div class="visuals-placeholder">Live Video Feeds / Map View</div>
+
+      <!-- Action Buttons -->
+      <div class="details-actions">
+        <button (click)="startEdit(selectedIncident)">Edit Incident</button>
+        <button (click)="resolveIncident(selectedIncident)">Mark as Resolved</button>
+        <button (click)="removeIncident(selectedIncident.incidentId)">Delete Incident</button>
+        <button (click)="closeDetails()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

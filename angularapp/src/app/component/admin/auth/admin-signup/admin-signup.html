@@ -1,0 +1,55 @@
+<div class="signup-container">
+  <div class="signup-card">
+    <!-- Branding -->
+    <div class="branding">
+      <h1>Traffic Monitoring Admin Signup</h1>
+      <p class="instructions">
+        This page is for authorized administrators only. Access is restricted and requires approval.
+      </p>
+    </div>
+
+    <!-- Signup Form -->
+    <form (ngSubmit)="signup()">
+      <div class="form-group">
+        <label>Full Name</label>
+        <div class="input-wrapper">
+          <span class="input-icon">👤</span>
+          <input type="text" [(ngModel)]="fullName" name="fullName" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Username / Email</label>
+        <div class="input-wrapper">
+          <span class="input-icon">📧</span>
+          <input type="text" [(ngModel)]="username" name="username" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrapper">
+          <span class="input-icon">🔒</span>
+          <input type="password" [(ngModel)]="password" name="password" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <div class="input-wrapper">
+          <span class="input-icon">🔐</span>
+          <input type="password" [(ngModel)]="confirmPassword" name="confirmPassword" required>
+        </div>
+      </div>
+
+      <!-- Error Message -->
+      <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+      <button type="submit">Request Access</button>
+    </form>
+    
+    <div class="login-link">
+  <p>Already have an account? <a routerLink="/admin/auth/login">Login here</a></p>
+</div>
+  </div>
+</div>

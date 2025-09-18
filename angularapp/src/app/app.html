@@ -1,0 +1,15 @@
+<ng-container *ngIf="isLoggedIn; else landing">
+  
+  <router-outlet></router-outlet>
+</ng-container>
+<ng-template #landing>
+  <router-outlet></router-outlet>
+</ng-template>
+
+<script>
+// This is a demo. In a real app, use a service for authentication state.
+export class AppComponent {
+  isLoggedIn = false;
+  // Set isLoggedIn = true after successful login
+}
+</script>

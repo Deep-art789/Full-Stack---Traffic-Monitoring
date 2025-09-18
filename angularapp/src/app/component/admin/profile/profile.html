@@ -1,0 +1,64 @@
+<div class="profile-container">
+  <h1 class="page-title">Profile</h1>
+
+  <section class="profile-section">
+    <h2>User Information</h2>
+    <p><strong>Name:</strong> {{ user.name }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Assigned Role:</strong> {{ user.role }}</p>
+    <p><strong>Activity Log:</strong> <a [href]="user.activityLink">View Activity</a></p>
+  </section>
+
+  <section class="profile-section">
+    <h2>Account Security</h2>
+    <div class="form-group">
+      <label>Current Password</label>
+      <input type="password" [(ngModel)]="changePasswordForm.currentPassword">
+    </div>
+    <div class="form-group">
+      <label>New Password</label>
+      <input type="password" [(ngModel)]="changePasswordForm.newPassword">
+    </div>
+    <div class="form-group">
+      <label>Confirm New Password</label>
+      <input type="password" [(ngModel)]="changePasswordForm.confirmPassword">
+    </div>
+    <button (click)="changePassword()">Change Password</button>
+
+    <div class="toggle-2fa">
+      <label>
+        <input type="checkbox" [(ngModel)]="twoFAEnabled" (change)="toggle2FA()">
+        Enable Two-Factor Authentication (2FA)
+      </label>
+    </div>
+  </section>
+
+  <section class="profile-section">
+    <h2>Personal Preferences</h2>
+    <div class="form-group">
+      <label>Default Dashboard View</label>
+      <select [(ngModel)]="dashboardView">
+        <option value="default">Default</option>
+        <option value="analytics">Analytics</option>
+        <option value="map">Map</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Notification Preferences</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" [(ngModel)]="notificationPreferences.email"> Email</label>
+        <label><input type="checkbox" [(ngModel)]="notificationPreferences.sms"> SMS</label>
+      </div>
+      <div>
+        <label>Severity:</label>
+        <select [(ngModel)]="notificationPreferences.severity">
+          <option>All</option>
+          <option>Critical Only</option>
+        </select>
+      </div>
+    </div>
+
+    <button (click)="savePreferences()">Save Preferences</button>
+  </section>
+</div>

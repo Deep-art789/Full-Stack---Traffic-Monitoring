@@ -1,0 +1,155 @@
+<div class="alert-container">
+  <h1 class="page-title">Alerts</h1>
+  <p class="page-subtitle">Manage and control alerts across the system.</p>
+
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <input type="text" placeholder="Search alerts by ID, type, or location" [(ngModel)]="searchTerm" />
+  </div>
+
+  <!-- Alert Table -->
+  <table class="alert-table">
+    <thead>
+      <tr>
+        <th>Alert ID</th>
+        <th>Type</th>
+        <th>Message</th>
+        <th>Severity</th>
+        <th>Location</th>
+        <th>Timestamp</th>
+        <th>Is Active</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let alert of filteredAlerts">
+        <td>{{ alert.alertId }}</td>
+        <td>{{ alert.type }}</td>
+        <td>{{ alert.message }}</td>
+        <td><a href="#">{{ alert.severity }}</a></td>
+        <td><a href="#">{{ alert.location.name }}</a></td>
+        <td>{{ alert.timestamp | date:'short' }}</td>
+        <td>{{ alert.isActive ? 'Yes' : 'No' }}</td>
+        <td>
+          <button class="btn-view" (click)="viewDetails(alert)">View</button>
+          <button class="btn-edit" (click)="startEdit(alert)">Edit</button>
+          <button class="btn-remove" (click)="removeAlert(alert)">Remove</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Add Alert Button -->
+  <div class="add-alert">
+    <button (click)="openAddModal()">Add New Alert</button>
+  </div>
+
+  <!-- Alert Details Modal -->
+  <div class="modal" *ngIf="selectedAlert">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>{{ editing ? 'Edit Alert ' + selectedAlert.alertId : 'Alert Details - ' + selectedAlert.alertId }}</h2>
+        <button class="close-modal" (click)="closeDetails()">×</button>
+      </div>
+      <div class="modal-body">
+        <div *ngIf="!editing; else editForm">
+          <p><strong>Alert ID:</strong> {{ selectedAlert.alertId }}</p>
+          <p><strong>Type:</strong> {{ selectedAlert.type }}</p>
+          <p><strong>Message:</strong> {{ selectedAlert.message }}</p>
+          <p><strong>Severity:</strong> {{ selectedAlert.severity }}</p>
+          <p><strong>Location:</strong> {{ selectedAlert.location.name }}</p>
+          <p><strong>Timestamp:</strong> {{ selectedAlert.timestamp | date:'short' }}</p>
+          <p><strong>Is Active:</strong> {{ selectedAlert.isActive ? 'Yes' : 'No' }}</p>
+          <p *ngIf="selectedAlert.triggeredByIncident"><strong>Triggered By Incident:</strong> {{ selectedAlert.triggeredByIncident.type }} (ID: {{ selectedAlert.triggeredByIncident.incidentId }})</p>
+          <!-- Placeholder for Map -->
+          <div class="map-placeholder">[Map View Here]</div>
+        </div>
+        <ng-template #editForm>
+          <div class="form-group">
+            <label for="editType">Type</label>
+            <input type="text" id="editType" [(ngModel)]="editAlert.type" name="editType" required />
+          </div>
+          <div class="form-group">
+            <label for="editMessage">Message</label>
+            <input type="text" id="editMessage" [(ngModel)]="editAlert.message" name="editMessage" required />
+          </div>
+          <div class="form-group">
+            <label for="editSeverity">Severity</label>
+            <select id="editSeverity" [(ngModel)]="editAlert.severity" name="editSeverity" required>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="editIsActive">Is Active</label>
+            <select id="editIsActive" [(ngModel)]="editAlert.isActive" name="editIsActive" required>
+              <option [value]="true">Yes</option>
+              <option [value]="false">No</option>
+            </select>
+          </div>
+          <p><strong>Alert ID:</strong> {{ editAlert.alertId }} (non-editable)</p>
+          <p><strong>Location:</strong> {{ editAlert.location?.name || 'N/A' }} (non-editable)</p>
+          <p><strong>Timestamp:</strong> {{ editAlert.timestamp | date:'short' }} (non-editable)</p>
+          <p *ngIf="editAlert.triggeredByIncident"><strong>Triggered By Incident:</strong> {{ editAlert.triggeredByIncident.type }} (non-editable)</p>
+        </ng-template>
+      </div>
+      <div class="modal-footer">
+        <button *ngIf="!editing" class="btn-secondary" (click)="closeDetails()">Close</button>
+        <button *ngIf="editing" class="btn-secondary" (click)="closeDetails()">Cancel</button>
+        <button *ngIf="editing" class="btn-primary" (click)="saveEdit()">Save Changes</button>
+        <div *ngIf="!editing" class="details-actions">
+          <button (click)="acknowledgeAlert(selectedAlert.alertId)">Acknowledge</button>
+          <button (click)="resolveAlert(selectedAlert.alertId)">Resolve</button>
+          <button (click)="markFalsePositive(selectedAlert.alertId)">False Positive</button>
+          <button>Escalate to Incident</button>
+          <button>Assign to User</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Alert Modal -->
+<div *ngIf="showAddModal" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Add New Alert</h2>
+      <button class="close-modal" (click)="closeAddModal()">×</button>
+    </div>
+    <div class="modal-content">
+      <div *ngIf="error" class="error-message" style="color: red; margin-bottom: 10px;">{{ error }}</div>
+      <div class="form-group">
+        <label for="newType">Type</label>
+        <input type="text" id="newType" [(ngModel)]="newAlert.type" name="newType" placeholder="Alert Type" required />
+      </div>
+      <div class="form-group">
+        <label for="newMessage">Message</label>
+        <input type="text" id="newMessage" [(ngModel)]="newAlert.message" name="newMessage" placeholder="Alert Message" required />
+      </div>
+      <div class="form-group">
+        <label for="newSeverity">Severity</label>
+        <select id="newSeverity" [(ngModel)]="newAlert.severity" name="newSeverity" required>
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="newIsActive">Is Active</label>
+        <select id="newIsActive" [(ngModel)]="newAlert.isActive" name="newIsActive">
+          <option [value]="true">Yes</option>
+          <option [value]="false">No</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="newLocationName">Location Name</label>
+        <input type="text" id="newLocationName" [(ngModel)]="newLocationName" name="newLocationName" placeholder="Enter Location Name" required />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" (click)="closeAddModal()">Cancel</button>
+        <button class="btn-primary" (click)="saveAlert()" [disabled]="!newAlert.type || !newAlert.message || !newLocationName">Save</button>
+      </div>
+    </div>
+  </div>
+</div>

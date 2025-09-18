@@ -1,0 +1,107 @@
+<!-- Signup Component Template -->
+
+<div class="signup-container">
+  <div class="signup-card">
+    <div class="branding">
+      <h1 class="signup-title">Create Account</h1>
+      <p class="signup-subtitle">Join our traffic management system</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" class="signup-form">
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <input
+          type="text"
+          id="fullName"
+          [(ngModel)]="signupForm.fullName"
+          name="fullName"
+          placeholder="Enter your full name"
+          class="form-control"
+          style="padding: 12px;"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          [(ngModel)]="signupForm.email"
+          name="email"
+          placeholder="Enter your email"
+          class="form-control"
+          style="padding: 12px;"
+          required
+        />
+      </div>
+  <div class="form-group">
+    <label for="phone">Phone Number</label>
+    <input
+      type="tel"
+      id="phone"
+      [(ngModel)]="signupForm.phone"
+      name="phone"
+      placeholder="Enter your phone number"
+      class="form-control"
+      style="padding: 12px;"
+      required
+    />
+  </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          [(ngModel)]="signupForm.password"
+          name="password"
+          placeholder="Create a password"
+          class="form-control"
+          style="padding: 12px;"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          [(ngModel)]="signupForm.confirmPassword"
+          name="confirmPassword"
+          placeholder="Confirm your password"
+          class="form-control"
+          style="padding: 12px;"
+          required
+        />
+      </div>
+
+      <div class="form-group checkbox">
+        <label class="checkbox-label">
+          <input
+            type="checkbox"
+            [(ngModel)]="termsAccepted"
+            name="terms"
+          />
+          I accept the <a href="#" class="terms-link">Terms and Conditions</a>
+        </label>
+      </div>
+
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full" [disabled]="!termsAccepted || !signupForm.fullName || !signupForm.email || !signupForm.phone || !signupForm.password || (signupForm.password !== signupForm.confirmPassword)">
+        Sign Up
+      </button>
+    </form>
+
+    <p class="signup-footer">
+      <a routerLink="/auth/login" (click)="goToLogin()" class="login-link">
+        Already have an account? Log in
+      </a>
+    </p>
+  </div>
+  
+</div>
