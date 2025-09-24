@@ -1,155 +1,143 @@
-<!-- User Dashboard Component Template -->
-
 <div class="dashboard-container">
+  <!-- Background Overlay -->
+  <div class="dashboard-background"></div>
+
   <!-- Header -->
   <header class="dashboard-header">
-    <h1 class="header-title">User Dashboard</h1>
+    <div class="header-left">
+      <h1 class="header-title">TrafficSense</h1>
+    </div>
+
+    <!-- Header Navigation -->
+    <nav class="header-nav">
+      <ul class="nav-list">
+        <li><a routerLink="/user/dashboard" routerLinkActive="active">📊 Dashboard</a></li>
+        <li><a routerLink="/user/incident" routerLinkActive="active">🚨 Incidents</a></li>
+        <li><a routerLink="/user/vehicle" routerLinkActive="active">🚗 Vehicles</a></li>
+        <li><a routerLink="/user/location" routerLinkActive="active">📍 Locations</a></li>
+        <li><a routerLink="/user/alert" routerLinkActive="active">⚠️ Alerts</a></li>
+        <li><a routerLink="/user/profile" routerLinkActive="active">👤 Profile</a></li>
+      </ul>
+    </nav>
+
     <div class="user-profile">
-      <div class="profile-avatar">
-        {{ userInitials }}
-      </div>
+      <div class="profile-avatar">{{ userInitials }}</div>
       <span class="profile-name">{{ userName }}</span>
       <button class="logout-btn" (click)="logout()">Logout</button>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <div class="main-content">
-    <!-- Sidebar -->
-    <nav class="sidebar">
-      <ul class="sidebar-nav">
-        <li>
-          <a routerLink="/user/dashboard" routerLinkActive="active">
-            <span>📊 Dashboard</span>
-          </a>
-        </li>
-        <li>
-          <a routerLink="/user/incident" routerLinkActive="active">
-            <span>🚨 Incidents</span>
-          </a>
-        </li>
-        <li>
-          <a routerLink="/user/vehicle" routerLinkActive="active">
-            <span>🚗 Vehicles</span>
-          </a>
-        </li>
-        <li>
-          <a routerLink="/user/location" routerLinkActive="active">
-            <span>📍 Locations</span>
-          </a>
-        </li>
-        <li>
-          <a routerLink="/user/alert" routerLinkActive="active">
-            <span>⚠️ Alerts</span>
-          </a>
-        </li>
-        <li>
-          <a routerLink="/user/profile" routerLinkActive="active">
-            <span>👤 Profile</span>
-          </a>
-        </li>
-      </ul>
-    </nav>
-
-    <!-- Dashboard Body -->
-    <main class="dashboard-body">
-      <!-- Stats Cards -->
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-header">
-            <div class="stat-icon" style="background-color: #dbeafe; color: #3b82f6;">
-              📊
-            </div>
-            <span class="stat-label">Total Incidents</span>
-          </div>
-          <div class="stat-number">{{ totalIncidents }}</div>
-        </div>
-
-        <div class="stat-card">
-          <div class="stat-header">
-            <div class="stat-icon" style="background-color: #f0fdf4; color: #10b981;">
-              🚨
-            </div>
-            <span class="stat-label">Active Alerts</span>
-          </div>
-          <div class="stat-number">{{ activeAlerts }}</div>
-        </div>
-
-        <div class="stat-card">
-          <div class="stat-header">
-            <div class="stat-icon" style="background-color: #fef3c7; color: #f59e0b;">
-              🚗
-            </div>
-            <span class="stat-label">Total Vehicles</span>
-          </div>
-          <div class="stat-number">{{ totalVehicles }}</div>
-        </div>
-
-        <div class="stat-card">
-          <div class="stat-header">
-            <div class="stat-icon" style="background-color: #eff6ff; color: #0284c7;">
-              📍
-            </div>
-            <span class="stat-label">Tracked Locations</span>
-          </div>
-          <div class="stat-number">{{ totalLocations }}</div>
-        </div>
-      </div>
-
-      <!-- Recent Incidents -->
-      <div class="incidents-section">
-        <h2 class="section-title">Recent Incidents</h2>
-        <div class="table-container">
-          <table *ngIf="incidents.length > 0">
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Type</th>
-                <th>Location</th>
-                <th>Status</th>
-                <th>Date</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let incident of incidents">
-                <td>{{ incident.incidentId }}</td>
-                <td>{{ incident.type }}</td>
-                <td>{{ $any(incident.location).name || 'N/A' }}</td>
-                <td>
-                  <span class="status-badge" [ngClass]="getStatusClass(incident.status)">
-                    {{ incident.status }}
-                  </span>
-                </td>
-                <td>{{ incident.timestamp | date:'short' }}</td>
-                <td>
-                  <button (click)="viewIncident(incident.incidentId)" class="btn btn-primary btn-sm">
-                    View
-                  </button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-          <div class="loading" *ngIf="loading">
-            <div class="spinner"></div>
-          </div>
-
-          <p *ngIf="!loading && incidents.length === 0" class="no-data">
-            No recent incidents found. 
-            <a routerLink="/user/incident">View All Incidents</a>
-          </p>
-        </div>
-      </div>
-
-      <!-- Sample Alert Card -->
-      <div class="alert-card" *ngIf="showAlert">
-        <h3>🚨 New Alert!</h3>
-        <p>Vehicle #ABC123 has been involved in an incident at Main Street.</p>
-        <button (click)="dismissAlert()" class="btn btn-warning btn-sm">
-          Dismiss
-        </button>
-      </div>
-    </main>
+  <!-- Dashboard Body -->
+  <main class="dashboard-body">
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+  <!-- Total Incidents -->
+  <div class="stat-card" style="background: linear-gradient(135deg, #fde68a 0%, #fbbf24 100%); color: #1f2937;">
+    <div class="stat-header">
+      <div class="stat-icon" style="background-color: #fcd34d; color: #b45309;">📊</div>
+      <span class="stat-label">Total Incidents</span>
+    </div>
+    <div class="stat-number">{{ totalIncidents }}</div>
   </div>
+
+  <!-- Active Alerts -->
+  <div class="stat-card" style="background: linear-gradient(135deg, #d1fae5 0%, #10b981 100%); color: #065f46;">
+    <div class="stat-header">
+      <div class="stat-icon" style="background-color: #34d399; color: #065f46;">🚨</div>
+      <span class="stat-label">Active Alerts</span>
+    </div>
+    <div class="stat-number">{{ activeAlerts }}</div>
+  </div>
+
+  <!-- Total Vehicles -->
+  <div class="stat-card" style="background: linear-gradient(135deg, #fed7aa 0%, #fb923c 100%); color: #7c2d12;">
+    <div class="stat-header">
+      <div class="stat-icon" style="background-color: #fb923c; color: #7c2d12;">🚗</div>
+      <span class="stat-label">Total Vehicles</span>
+    </div>
+    <div class="stat-number">{{ totalVehicles }}</div>
+  </div>
+
+  <!-- Tracked Locations -->
+  <div class="stat-card" style="background: linear-gradient(135deg, #dbeafe 0%, #2563eb 100%); color: #1e40af;">
+    <div class="stat-header">
+      <div class="stat-icon" style="background-color: #60a5fa; color: #1e40af;">📍</div>
+      <span class="stat-label">Tracked Locations</span>
+    </div>
+    <div class="stat-number">{{ totalLocations }}</div>
+  </div>
+</div>
+
+
+    <!-- Recent Incidents Table -->
+<div class="incidents-section">
+  <h2 class="section-title">Recent Incidents</h2>
+  <div class="table-container">
+    <table *ngIf="incidents.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Type</th>
+          <th>Location</th>
+          <th>Status</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let incident of incidents">
+          <td>{{ incident.incidentId }}</td>
+          <td>{{ incident.type }}</td>
+          <td>{{ (typeof incident.location === 'object' ? incident.location.name : incident.location) || 'N/A' }}</td>
+          <td>
+            <span class="status-badge" [ngClass]="getStatusClass(incident.status)">
+              {{ incident.status }}
+            </span>
+          </td>
+          <td>{{ incident.timestamp | date:'short' }}</td>
+          <td>
+            <button (click)="viewIncident(incident.incidentId)" class="btn btn-primary btn-sm">
+              View
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="loading" *ngIf="loading">
+      <div class="spinner"></div>
+    </div>
+
+    <p *ngIf="!loading && incidents.length === 0" class="no-data">
+      No recent incidents found. <a routerLink="/user/incident">View All</a>
+    </p>
+  </div>
+</div>
+
+
+    <!-- Alert Card -->
+    <div class="alert-card" *ngIf="showAlert">
+      <h3>🚨 New Alert!</h3>
+      <p>Vehicle #ABC123 involved in an incident at Main Street.</p>
+      <button (click)="dismissAlert()" class="btn btn-warning btn-sm">Dismiss</button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+<footer class="dashboard-footer">
+  <div class="footer-content">
+    <p>© 2025 TrafficSense. All rights reserved.</p>
+    
+    <!-- About Section -->
+    <p class="footer-about">
+      TrafficSense is an AI-driven traffic monitoring system that provides real-time insights, alerts, and analytics to ensure safer and smarter journeys for everyone.
+    </p>
+    
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+</footer>
 </div>

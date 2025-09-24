@@ -4,27 +4,39 @@
     <p class="page-subtitle">Command center for managing major traffic events.</p>
   </header>
 
-  <!-- Add New Incident Form -->
-  <div class="add-incident-form">
-    <h3>Add New Incident</h3>
-    <form (ngSubmit)="addIncident()" #addForm="ngForm">
+  <!-- Error Message -->
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+  </div>
+
+  <!-- Add Incident Button -->
+  <div class="add-incident-trigger">
+    <button class="btn-add-incident" (click)="openAddModal()">+ Add New Incident</button>
+  </div>
+
+  <!-- Add New Incident Modal -->
+  <div class="modal-overlay" *ngIf="showAddModal" (click)="closeAddModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Add New Incident</h3>
+        <button class="close-btn" (click)="closeAddModal()">×</button>
+      </div>
+      <form (ngSubmit)="addIncident()" #addForm="ngForm">
       <div class="form-group">
         <label>Type</label>
         <input type="text" [(ngModel)]="newIncident.type" name="type" required />
       </div>
       <div class="form-group">
+        <label>Description</label>
+        <textarea [(ngModel)]="newIncident.description" name="description" required rows="3" placeholder="Describe the incident details..."></textarea>
+      </div>
+      <div class="form-group">
         <label>Location</label>
-        <select [(ngModel)]="newIncident.selectedLocation" name="selectedLocation" required>
-          <option value="">Select Location</option>
-          <option *ngFor="let loc of locations" [value]="loc">{{ loc.name }}</option>
-        </select>
+        <input type="text" [(ngModel)]="newIncident.location" name="location" required placeholder="Enter location name" />
       </div>
       <div class="form-group">
         <label>Reported By</label>
-        <select [(ngModel)]="newIncident.reportedBy" name="reportedBy" required>
-          <option value="">Select User</option>
-          <option *ngFor="let user of users" [value]="user">{{ user.name }} ({{ user.email }})</option>
-        </select>
+        <input type="text" [(ngModel)]="newIncident.reportedBy" name="reportedBy" required placeholder="Enter reporter name" />
       </div>
       <div class="form-group">
         <label>Severity</label>
@@ -34,15 +46,16 @@
           <option>High</option>
         </select>
       </div>
-      <div class="form-group">
-        <label>Status</label>
-        <select [(ngModel)]="newIncident.status" name="status">
-          <option>Active</option>
-          <option>Resolved</option>
-        </select>
-      </div>
-      <button type="submit" [disabled]="!addForm.form.valid">Create Incident</button>
-    </form>
+        <div class="form-group">
+          <label>Status</label>
+          <select [(ngModel)]="newIncident.status" name="status">
+            <option>Active</option>
+            <option>Resolved</option>
+          </select>
+        </div>
+        <button type="submit" [disabled]="!addForm.form.valid" class="btn-create">Create Incident</button>
+      </form>
+    </div>
   </div>
 
   <!-- Search Bar -->
@@ -66,8 +79,8 @@
       <tr *ngFor="let incident of filteredIncidents" [ngClass]="'status-' + incident.status.toLowerCase()">
         <td>{{ incident.incidentId }}</td>
         <td>{{ incident.type }}</td>
-        <td><span class="status-badge" [ngClass]="'status-' + incident.status.toLowerCase()">{{ incident.status }}</span></td>
-        <td>{{ $any(incident.location).name || 'N/A' }}</td>
+        <td><span class="status-badge" [ngClass]="'status-' + (incident.status || 'active').toLowerCase()">{{ incident.status || 'Active' }}</span></td>
+        <td>{{ getLocationDisplay(incident.location) }}</td>
         <td>{{ incident.timestamp }}</td>
         <td>
           <button class="btn-view" (click)="viewDetails(incident)">View</button>
@@ -130,10 +143,10 @@
       <div class="details-section">
         <h3 data-icon="ℹ️">Incident Details</h3>
         <p><strong>Description:</strong> {{ selectedIncident.description }}</p>
-        <p><strong>Location:</strong> {{ selectedIncident.location.name }}</p>
-        <p><strong>Reported By:</strong> {{ selectedIncident.reportedBy?.name || 'N/A' }} ({{ selectedIncident.reportedBy?.email || 'N/A' }})</p>
+        <p><strong>Location:</strong> {{ getLocationDisplay(selectedIncident.location) }}</p>
+        <p><strong>Reported By:</strong> {{ getReportedByDisplay(selectedIncident.reportedBy) }}</p>
         <p><strong>Severity:</strong> {{ selectedIncident.severity }}</p>
-        <p><strong>Status:</strong> {{ selectedIncident.status }}</p>
+        <p><strong>Status:</strong> {{ selectedIncident.status || 'Active' }}</p>
         <p><strong>Timestamp:</strong> {{ selectedIncident.timestamp | date:'short' }}</p>
       </div>
 

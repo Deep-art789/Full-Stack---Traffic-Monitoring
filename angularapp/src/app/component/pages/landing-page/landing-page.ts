@@ -10,5 +10,5 @@ import { RouterModule } from '@angular/router';
   styleUrls: ['./landing-page.css']
 })
 export class LandingPageComponent {
-  // Component properties and methods can be added here
+  // You can add properties or methods here in the future (e.g., dynamic features)
 }

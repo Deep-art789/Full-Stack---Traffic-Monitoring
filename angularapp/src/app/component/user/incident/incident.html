@@ -16,12 +16,12 @@
     <header class="detail-header">
       <button class="close-btn" (click)="selectedIncident = null">&times;</button>
       <h3>{{ selectedIncident.type }}</h3>
-      <p class="detail-location">📍 {{ $any(selectedIncident.location).name }}</p>
+      <p class="detail-location">📍 {{ getDisplayLocation(selectedIncident) }}</p>
     </header>
     <p class="detail-description">{{ selectedIncident.description }}</p>
-    <p class="detail-reported"><strong>Reported By:</strong> {{ selectedIncident.reportedBy?.name || 'N/A' }}</p>
+    <p class="detail-reported"><strong>Reported By:</strong> {{ getDisplayReporter(selectedIncident) }}</p>
     <div class="incident-visuals">
-      <div class="incident-map-placeholder">🗺️ Map: {{ $any(selectedIncident.location).name }}</div>
+      <div class="incident-map-placeholder">🗺️ Map: {{ getDisplayLocation(selectedIncident) }}</div>
       <div class="incident-video-placeholder">📹 Live Camera Feed</div>
     </div>
   </div>

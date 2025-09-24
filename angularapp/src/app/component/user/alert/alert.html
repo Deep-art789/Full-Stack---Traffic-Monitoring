@@ -1,5 +1,18 @@
 <div class="user-alerts-container">
   <h2>Traffic Alerts</h2>
+
+  <!-- Error Message -->
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+    <button (click)="error = null" class="close-error">&times;</button>
+  </div>
+
+  <!-- Loading Indicator -->
+  <div *ngIf="loading" class="loading-indicator">
+    <div class="spinner"></div>
+    Loading alerts...
+  </div>
+
   <div class="alert-filters">
     <label>Type:
       <select [(ngModel)]="filter.type" name="type">
@@ -20,6 +33,9 @@
         <option value="all">All</option>
       </select>
     </label>
+    <button (click)="loadAlerts()" class="refresh-btn" [disabled]="loading">
+      {{ loading ? 'Refreshing...' : 'Refresh' }}
+    </button>
   </div>
   <ul class="alert-list">
     <li *ngFor="let alert of filteredAlerts" (click)="selectAlert(alert)" class="alert-item clickable">
@@ -35,8 +51,19 @@
     <button class="close-btn" (click)="selectedAlert = null">&times;</button>
     <h3>{{ selectedAlert.type }} - {{ selectedAlert.severity }}</h3>
     <p>{{ selectedAlert.message }}</p>
-    <div><strong>Location:</strong> {{ selectedAlert.location }}</div>
-    <div class="alert-map-placeholder">[Map: {{ selectedAlert.location }}]</div>
+    <div><strong>Location:</strong> {{ selectedAlert.location.name || 'N/A' }}</div>
+    <div class="alert-map-placeholder">[Map: {{ selectedAlert.location.name || 'N/A' }}]</div>
     <div><strong>Created:</strong> {{ selectedAlert.timestamp | date:'short' }}</div>
+    <div *ngIf="selectedAlert.triggeredByIncident" class="incident-details">
+      <h4>Related Incident Details:</h4>
+      <p><strong>Incident ID:</strong> {{ selectedAlert.triggeredByIncident.incidentId }}</p>
+      <p><strong>Type:</strong> {{ selectedAlert.triggeredByIncident.type }}</p>
+      <p><strong>Description:</strong> {{ selectedAlert.triggeredByIncident.description }}</p>
+      <p><strong>Severity:</strong> {{ selectedAlert.triggeredByIncident.severity }}</p>
+      <p><strong>Status:</strong> {{ selectedAlert.triggeredByIncident.status }}</p>
+      <p><strong>Timestamp:</strong> {{ selectedAlert.triggeredByIncident.timestamp | date:'short' }}</p>
+      <p><strong>Location:</strong> {{ (typeof selectedAlert.triggeredByIncident.location === 'object' ? selectedAlert.triggeredByIncident.location.name : selectedAlert.triggeredByIncident.location) || 'N/A' }}</p>
+      <p><strong>Reported By:</strong> {{ (typeof selectedAlert.triggeredByIncident.reportedBy === 'object' ? selectedAlert.triggeredByIncident.reportedBy.name : selectedAlert.triggeredByIncident.reportedBy) || 'N/A' }}</p>
+    </div>
   </div>
 </div>

@@ -194,14 +194,14 @@
   transform: scale(1.05);
 }
 
-/* Modal */
-.modal {
+/* Modal Overlay */
+.modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.6);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -250,7 +250,7 @@
   justify-content: center;
 }
 
-.close-modal:hover {
+.close-btn:hover {
   background: #e9ecef;
   color: #495057;
 }

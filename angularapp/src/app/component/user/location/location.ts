@@ -18,7 +18,7 @@ export class LocationComponent implements OnInit {
   loading = false;
   error: string | null = null;
   showCameraFeed = false;
-  location: Partial<Location> = { name: '', roadName: '', latitude: 0, longitude: 0, description: '' };
+  location: Partial<Location> = { name: '', roadName: '', latitude: null, longitude: null, description: '' };
   selectedTime = 'now';
 
   constructor(private locationService: LocationService) {}
@@ -75,6 +75,10 @@ export class LocationComponent implements OnInit {
     this.showCameraFeed = false;
   }
 
+  getCurrentTime(): string {
+    return new Date().toLocaleTimeString();
+  }
+
   addLocation() {
     if (!this.location.name?.trim() || !this.location.roadName?.trim()) {
       this.error = 'Name and road name are required';
@@ -85,7 +89,7 @@ export class LocationComponent implements OnInit {
     this.locationService.createLocation(this.location as Location).subscribe({
       next: (newLocation: Location) => {
         this.locations.push(newLocation);
-        this.location = { name: '', roadName: '', latitude: 0, longitude: 0, description: '' };
+        this.location = { name: '', roadName: '', latitude: null, longitude: null, description: '' };
         this.loading = false;
       },
       error: (err: any) => {

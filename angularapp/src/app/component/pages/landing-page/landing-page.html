@@ -1,35 +1,79 @@
+<!-- Header -->
+<header class="landing-header">
+  <div class="container header-container">
+    <h1 class="logo">TrafficSense</h1>
+    <nav class="header-nav">
+      <ul class="nav-list">
+        <li><a routerLink="/">Home</a></li>
+        <li><a routerLink="/features">Features</a></li>
+        <li><a routerLink="/about">About</a></li>
+        <li><a routerLink="/contact">Contact</a></li>
+        <li><a routerLink="/auth/login" class="login-btn">Login</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero Section -->
 <section class="hero-section">
   <div class="hero-background"></div>
+  <div class="overlay"></div>
+
   <div class="hero-content">
     <h1 class="hero-title">TrafficSense</h1>
-    <p class="hero-subtitle">Your real-time traffic companion for safer, smarter journeys</p>
+    <p class="hero-subtitle">
+      Smarter navigation. Real-time alerts. Your ultimate traffic companion.
+    </p>
     <div class="hero-actions">
       <a routerLink="/auth/login" class="hero-btn primary">
         <span>🚀</span> Get Started
+      </a>
+      <a routerLink="/features" class="hero-btn secondary">
+        <span>🔍</span> Learn More
       </a>
     </div>
   </div>
 </section>
 
+<!-- Features Section -->
 <section class="features-section">
   <div class="container">
     <h2 class="section-title">Why Choose TrafficSense?</h2>
     <div class="features-grid">
       <div class="feature-card">
-        <span class="feature-icon">🗺️</span>
-        <h3>Live Traffic Map</h3>
-        <p>See real-time traffic flow, incidents, and camera feeds on an interactive map to plan your route with confidence.</p>
+        <span class="feature-icon">🛣️</span>
+        <h3>Route Optimization</h3>
+        <p>
+          Get the fastest routes based on current traffic conditions, road closures, and your commute preferences.
+        </p>
       </div>
       <div class="feature-card">
         <span class="feature-icon">⚡</span>
         <h3>Instant Alerts</h3>
-        <p>Get notified about accidents, road closures, and hazards as they happen, so you can stay one step ahead.</p>
+        <p>
+          Be notified about accidents, roadblocks, and hazards in real-time so you can plan ahead.
+        </p>
       </div>
       <div class="feature-card">
         <span class="feature-icon">📊</span>
-        <h3>Personalized Dashboard</h3>
-        <p>Track your routes, view analytics, and customize your experience to fit your daily commute needs.</p>
+        <h3>Smart Dashboard</h3>
+        <p>
+          Track your routes, monitor driving patterns, and view analytics for a more efficient journey.
+        </p>
       </div>
     </div>
   </div>
 </section>
+
+<!-- Footer -->
+<footer class="landing-footer">
+  <div class="container footer-container">
+    <p>© 2025 TrafficSense. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Contact</a>
+      <a href="#">About</a>
+    </div>
+  </div>
+</footer>

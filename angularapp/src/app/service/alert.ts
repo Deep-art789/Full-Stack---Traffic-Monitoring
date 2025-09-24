@@ -27,11 +27,29 @@ export class AlertService {
   }
 
   createAlert(alert: Alert): Observable<Alert> {
-    return this.http.post<Alert>(this.apiUrl, alert, { headers: this.getHeaders() });
+    // Ensure location coordinates are properly handled
+    const alertToSend = {
+      ...alert,
+      location: alert.location ? {
+        ...alert.location,
+        latitude: alert.location.latitude || null,
+        longitude: alert.location.longitude || null
+      } : null
+    };
+    return this.http.post<Alert>(this.apiUrl, alertToSend, { headers: this.getHeaders() });
   }
 
   updateAlert(alertId: number, alert: Partial<Alert>): Observable<Alert> {
-    return this.http.put<Alert>(`${this.apiUrl}/${alertId}`, alert, { headers: this.getHeaders() });
+    // Ensure location coordinates are properly handled
+    const alertToUpdate = {
+      ...alert,
+      location: alert.location ? {
+        ...alert.location,
+        latitude: alert.location.latitude || null,
+        longitude: alert.location.longitude || null
+      } : null
+    };
+    return this.http.put<Alert>(`${this.apiUrl}/${alertId}`, alertToUpdate, { headers: this.getHeaders() });
   }
 
   deleteAlert(id: number): Observable<void> {

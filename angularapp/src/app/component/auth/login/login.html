@@ -1,13 +1,18 @@
-<!-- Login Component Template -->
-
 <div class="login-container">
+  <div class="background-overlay"></div>
+
   <div class="login-card">
-    <div class="login-header">
-      <h1 class="login-title">Welcome Back</h1>
-      <p class="login-subtitle">Sign in to your account</p>
+    <div class="branding">
+      <h1>TrafficSense</h1>
+      <p>Welcome back! Please sign in to continue.</p>
     </div>
 
-    <form (ngSubmit)="onSubmit()" class="login-form">
+    <!-- Error message (conditionally shown) -->
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <form (ngSubmit)="onSubmit()">
       <div class="form-group">
         <label for="email">Email</label>
         <div class="input-wrapper">
@@ -18,7 +23,6 @@
             [(ngModel)]="loginForm.email"
             name="email"
             placeholder="Enter your email"
-            class="form-control"
             required
           />
         </div>
@@ -27,26 +31,28 @@
       <div class="form-group">
         <label for="password">Password</label>
         <div class="input-wrapper">
-          <span class="input-icon">🔒</span>
+          <span class="input-icon">🔑</span>
           <input
             type="password"
             id="password"
             [(ngModel)]="loginForm.password"
             name="password"
             placeholder="Enter your password"
-            class="form-control"
             required
           />
         </div>
       </div>
 
-      <button type="submit" class="btn btn-primary btn-full">
-        Sign In
-      </button>
-    </form>
+      <button type="submit">Sign In</button>
 
-    <div class="login-footer">
-      <a routerLink="/auth/signup" class="signup-link">Don't have an account? Sign up</a>
-    </div>
+      <a routerLink="/auth/forgot-password" class="forgot-password">
+        Forgot Password?
+      </a>
+
+      <p>
+        Don’t have an account?
+        <a routerLink="/auth/signup">Sign Up</a>
+      </p>
+    </form>
   </div>
 </div>

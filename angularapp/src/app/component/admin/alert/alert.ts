@@ -175,8 +175,8 @@ export class AlertComponent implements OnInit {
         locationId: 0,
         name: this.newLocationName.trim(),
         roadName: '',
-        latitude: 0,
-        longitude: 0,
+        latitude: null,
+        longitude: null,
         description: ''
       };
       const alertToCreate: Alert = {
@@ -218,5 +218,30 @@ export class AlertComponent implements OnInit {
         }
       });
     }
+  }
+
+  // Helper methods for display
+  getLocationDisplay(location: Location | string | undefined): string {
+    if (!location) return 'N/A';
+    if (typeof location === 'string') {
+      return location;
+    }
+    return location.name || 'N/A';
+  }
+
+  getIncidentLocationDisplay(location: Location | string | undefined): string {
+    if (!location) return 'N/A';
+    if (typeof location === 'string') {
+      return location;
+    }
+    return location.name || 'N/A';
+  }
+
+  getIncidentReporterDisplay(reportedBy: any): string {
+    if (!reportedBy) return 'N/A';
+    if (typeof reportedBy === 'string') {
+      return reportedBy;
+    }
+    return reportedBy.name || 'N/A';
   }
 }

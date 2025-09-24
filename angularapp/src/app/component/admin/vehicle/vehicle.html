@@ -42,7 +42,7 @@
           <td>{{ vehicle.plateNumber || 'N/A' }}</td>
           <td>{{ vehicle.vehicleType }}</td>
           <td>{{ vehicle.timestamp | date:'short' }}</td>
-          <td>{{ vehicle.location.name }}</td>
+          <td>{{ vehicle.location.name || 'N/A' }}</td>
           <td>{{ vehicle.status }}</td>
           <td>{{ vehicle.violations?.join(', ') || 'None' }}</td>
           <td>

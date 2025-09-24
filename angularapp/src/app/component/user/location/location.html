@@ -1,63 +1,186 @@
 <div class="user-location-container">
-  <h2>My Locations</h2>
-  <form (ngSubmit)="addLocation()" #locationForm="ngForm">
-    <div class="form-group">
-      <label for="name">Name:</label>
-      <input id="name" [(ngModel)]="location.name" name="name" required />
+  <div class="container-header">
+    <h2>📍 My Traffic Locations</h2>
+    <p>Monitor and manage your saved traffic monitoring locations</p>
+  </div>
+
+  <div class="content-grid">
+    <!-- Enhanced Add Location Form -->
+    <div class="form-section">
+      <div class="section-header">
+        <h3>➕ Add New Location</h3>
+        <div class="section-icon">📍</div>
+      </div>
+      <form (ngSubmit)="addLocation()" #locationForm="ngForm" class="location-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">Location Name *</label>
+            <input id="name" [(ngModel)]="location.name" name="name" placeholder="e.g., City Center Junction" required />
+          </div>
+          <div class="form-group">
+            <label for="roadName">Road Name *</label>
+            <input id="roadName" [(ngModel)]="location.roadName" name="roadName" placeholder="e.g., MG Road" required />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="latitude">Latitude</label>
+            <input id="latitude" type="number" step="any" [(ngModel)]="location.latitude" name="latitude" placeholder="e.g., 12.9716" />
+          </div>
+          <div class="form-group">
+            <label for="longitude">Longitude</label>
+            <input id="longitude" type="number" step="any" [(ngModel)]="location.longitude" name="longitude" placeholder="e.g., 77.5946" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" [(ngModel)]="location.description" name="description" placeholder="Brief description of this location..." rows="3"></textarea>
+        </div>
+        <button type="submit" [disabled]="!locationForm.form.valid || loading" class="submit-btn">
+          <span class="btn-icon">{{ loading ? '⏳' : '➕' }}</span>
+          {{ loading ? 'Adding Location...' : 'Add Location' }}
+        </button>
+      </form>
     </div>
-    <div class="form-group">
-      <label for="roadName">Road Name:</label>
-      <input id="roadName" [(ngModel)]="location.roadName" name="roadName" required />
+
+    <!-- Enhanced Location List -->
+    <div class="list-section">
+      <div class="section-header">
+        <h3>📋 Saved Locations ({{ locations.length }})</h3>
+        <div class="section-icon">📍</div>
+      </div>
+      <div class="location-list" *ngIf="locations.length > 0; else noLocations">
+        <div *ngFor="let loc of filteredLocations" class="location-card" (click)="selectLocation(loc)">
+          <div class="card-header">
+            <h4>{{ loc.name }}</h4>
+            <div class="card-status">🟢 Active</div>
+          </div>
+          <div class="card-content">
+            <div class="location-detail">
+              <span class="detail-label">Road:</span>
+              <span class="detail-value">{{ loc.roadName }}</span>
+            </div>
+            <div class="location-detail" *ngIf="loc.description">
+              <span class="detail-label">Description:</span>
+              <span class="detail-value">{{ loc.description }}</span>
+            </div>
+            <div class="location-detail" *ngIf="loc.latitude && loc.longitude">
+              <span class="detail-label">Coordinates:</span>
+              <span class="detail-value">{{ loc.latitude.toFixed(4) }}, {{ loc.longitude.toFixed(4) }}</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="action-btn view-btn" title="View Details">👁️</button>
+            <button class="action-btn camera-btn" (click)="openCameraFeed()" title="View Camera">📹</button>
+          </div>
+        </div>
+      </div>
+      <ng-template #noLocations>
+        <div class="no-locations-state">
+          <div class="no-data-icon">📍</div>
+          <h4>No Locations Saved</h4>
+          <p>Add your first traffic monitoring location using the form above</p>
+        </div>
+      </ng-template>
     </div>
-    <div class="form-group">
-      <label for="latitude">Latitude:</label>
-      <input id="latitude" type="number" [(ngModel)]="location.latitude" name="latitude" />
-    </div>
-    <div class="form-group">
-      <label for="longitude">Longitude:</label>
-      <input id="longitude" type="number" [(ngModel)]="location.longitude" name="longitude" />
-    </div>
-    <div class="form-group">
-      <label for="description">Description:</label>
-      <textarea id="description" [(ngModel)]="location.description" name="description"></textarea>
-    </div>
-    <button type="submit" [disabled]="!locationForm.form.valid">Add Location</button>
-  </form>
-  <div class="location-list">
-    <h3>Saved Locations</h3>
-    <ul>
-      <li *ngFor="let loc of locations">{{ loc.name }} - {{ loc.roadName }}</li>
-    </ul>
-    <div *ngIf="locations.length === 0" class="no-locations">No locations saved yet.</div>
   </div>
 </div>
+
+<!-- Enhanced Map Container -->
 <div class="user-location-map-container">
+  <div class="map-header">
+    <h3>🗺️ Traffic Map View</h3>
+    <div class="map-info">
+      <span class="live-indicator">🔴 LIVE</span>
+      <span class="last-updated">Last updated: {{ getCurrentTime() }}</span>
+    </div>
+  </div>
+
   <div class="location-map-toolbar">
-    <input type="text" placeholder="Search for street, neighborhood, or landmark..." [(ngModel)]="searchQuery" name="searchQuery" />
-    <button (click)="searchLocation()">Search</button>
-    <label>Time-lapse:
-      <select [(ngModel)]="selectedTime" name="selectedTime">
-        <option value="now">Now</option>
-        <option value="8am">8 AM</option>
-        <option value="yesterday">Yesterday</option>
-      </select>
-    </label>
+    <div class="search-section">
+      <input type="text" placeholder="Search for street, neighborhood, or landmark..." [(ngModel)]="searchQuery" name="searchQuery" />
+      <button (click)="searchLocation()" class="search-btn">🔍 Search</button>
+    </div>
+    <div class="controls-section">
+      <label class="time-label">Time-lapse:
+        <select [(ngModel)]="selectedTime" name="selectedTime">
+          <option value="now">Now</option>
+          <option value="8am">8 AM</option>
+          <option value="12pm">12 PM</option>
+          <option value="6pm">6 PM</option>
+          <option value="yesterday">Yesterday</option>
+        </select>
+      </label>
+      <button class="refresh-btn" (click)="loadLocations()" title="Refresh Data">🔄</button>
+    </div>
   </div>
+
   <div class="location-map-placeholder">
-    [Interactive Map Placeholder]
-    <div class="map-legend">
-      <span class="legend green"></span> Light
-      <span class="legend yellow"></span> Moderate
-      <span class="legend red"></span> Heavy
-    </div>
-    <div class="map-markers">
-      <span class="incident-marker">[Incident]</span>
-      <span class="alert-marker">[Alert]</span>
-      <span class="camera-marker" (click)="openCameraFeed()">[Camera]</span>
+    <div class="map-content">
+      <div class="map-icon">🗺️</div>
+      <h4>Interactive Traffic Map</h4>
+      <p>Real-time traffic monitoring and incident tracking</p>
+
+      <div class="map-legend">
+        <div class="legend-item">
+          <span class="legend green"></span>
+          <span>Light Traffic</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend yellow"></span>
+          <span>Moderate Traffic</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend red"></span>
+          <span>Heavy Traffic</span>
+        </div>
+      </div>
+
+      <div class="map-markers">
+        <div class="marker incident-marker" title="Traffic Incident">
+          <span class="marker-icon">⚠️</span>
+          <span class="marker-label">Incident</span>
+        </div>
+        <div class="marker alert-marker" title="Traffic Alert">
+          <span class="marker-icon">🚨</span>
+          <span class="marker-label">Alert</span>
+        </div>
+        <div class="marker camera-marker" (click)="openCameraFeed()" title="Live Camera Feed">
+          <span class="marker-icon">📹</span>
+          <span class="marker-label">Camera</span>
+        </div>
+      </div>
     </div>
   </div>
+
+  <!-- Enhanced Camera Feed Popup -->
   <div *ngIf="showCameraFeed" class="camera-feed-popup">
-    <button class="close-btn" (click)="showCameraFeed = false">&times;</button>
-    <div>[Live Camera Feed]</div>
+    <div class="popup-header">
+      <h4>📹 Live Camera Feed</h4>
+      <button class="close-btn" (click)="closeCameraFeed()">❌</button>
+    </div>
+    <div class="popup-content">
+      <div class="camera-info">
+        <h5>{{ selectedLocation?.name || 'Camera Feed' }}</h5>
+        <p>{{ selectedLocation?.roadName || 'Live traffic monitoring' }}</p>
+      </div>
+      <div class="camera-placeholder">
+        <div class="camera-icon">📹</div>
+        <p>Live Camera Feed</p>
+        <small>Real-time traffic monitoring stream</small>
+      </div>
+      <div class="camera-controls">
+        <button class="control-btn">⏸️ Pause</button>
+        <button class="control-btn">🔊 Audio</button>
+        <button class="control-btn">⚙️ Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error Display -->
+  <div *ngIf="error" class="error-display">
+    <span class="error-icon">⚠️</span>
+    <span>{{ error }}</span>
+    <button (click)="error = null" class="dismiss-btn">×</button>
   </div>
 </div>

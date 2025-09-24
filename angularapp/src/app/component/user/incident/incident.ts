@@ -53,4 +53,30 @@ export class IncidentComponent implements OnInit {
       default: return '⚠️';
     }
   }
+
+  getDisplayReporter(incident: Incident): string {
+    if (incident.reporterName && incident.reporterName.trim()) {
+      return incident.reporterName;
+    }
+    if (typeof incident.reportedBy === 'object' && incident.reportedBy?.name) {
+      return incident.reportedBy.name;
+    }
+    if (typeof incident.reportedBy === 'string') {
+      return incident.reportedBy;
+    }
+    return 'N/A';
+  }
+
+  getDisplayLocation(incident: Incident): string {
+    if (incident.locationName && incident.locationName.trim()) {
+      return incident.locationName;
+    }
+    if (typeof incident.location === 'object' && incident.location?.name) {
+      return incident.location.name;
+    }
+    if (typeof incident.location === 'string') {
+      return incident.location;
+    }
+    return 'N/A';
+  }
 }

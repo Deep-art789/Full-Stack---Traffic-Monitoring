@@ -1,15 +1,29 @@
-/* Main Container */
+/* Full-screen background with image and overlay */
 .login-container {
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: url("https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1950&q=80")
+    no-repeat center center/cover;
+  position: relative;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* Card Styling */
+.background-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(103, 126, 234, 0.7), rgba(118, 75, 162, 0.7));
+  z-index: 0;
+}
+
+/* Glassmorphism Card */
 .login-card {
+  position: relative;
+  z-index: 1;
   background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -17,31 +31,29 @@
   border-radius: 20px;
   width: 100%;
   max-width: 400px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
   color: white;
   text-align: center;
-  animation: fadeInUp 0.6s ease-out;
+  animation: fadeInUp 0.8s ease-out;
 }
 
 /* Branding */
 .branding h1 {
-  margin: 0 0 10px 0;
-  font-size: 2.2rem;
+  font-size: 2.4rem;
   font-weight: 700;
-  background: linear-gradient(135deg, #ffffff, #f0f0f0);
+  margin: 0 0 10px;
+  background: linear-gradient(135deg, #ffffff, #e0e0e0);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: slideInDown 0.6s ease-out;
 }
 
 .branding p {
   font-size: 1rem;
-  margin-bottom: 30px;
   opacity: 0.9;
-  line-height: 1.5;
+  margin-bottom: 30px;
 }
 
-/* Form */
+/* Form Styling */
 .form-group {
   text-align: left;
   margin-bottom: 20px;
@@ -66,10 +78,9 @@
   left: 12px;
   color: rgba(255, 255, 255, 0.7);
   font-size: 1.2rem;
-  z-index: 1;
 }
 
-.form-group input {
+input {
   width: 100%;
   padding: 12px 12px 12px 40px;
   border-radius: 10px;
@@ -79,17 +90,16 @@
   font-size: 1rem;
   outline: none;
   transition: all 0.3s ease;
-  backdrop-filter: blur(5px);
 }
 
-.form-group input::placeholder {
+input::placeholder {
   color: rgba(255, 255, 255, 0.6);
 }
 
-.form-group input:focus {
+input:focus {
   border-color: rgba(255, 255, 255, 0.6);
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
 }
 
 /* Button */
@@ -99,7 +109,7 @@ button {
   background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
   border: none;
   border-radius: 10px;
-  color: #fff;
+  color: white;
   font-weight: 600;
   font-size: 1rem;
   cursor: pointer;
@@ -122,42 +132,39 @@ button:hover {
   margin-bottom: 15px;
   font-size: 0.9rem;
   border: 1px solid rgba(255, 0, 0, 0.3);
-  text-align: center;
 }
 
-/* Forgot Password */
+/* Footer */
 .forgot-password {
+  display: block;
   margin-top: 10px;
   font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.8);
   text-decoration: none;
-  cursor: pointer;
-  transition: color 0.3s ease;
-  display: inline-block;
 }
 
 .forgot-password:hover {
   color: #fff;
 }
 
-.login-card p:last-child {
+p {
   margin-top: 20px;
   font-size: 0.9rem;
   opacity: 0.9;
 }
 
-.login-card p:last-child a {
+p a {
   color: #4facfe;
   text-decoration: none;
   font-weight: 500;
-  transition: color 0.3s ease;
 }
 
-.login-card p:last-child a:hover {
+p a:hover {
   color: #00f2fe;
   text-decoration: underline;
 }
 
+/* Animations */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -169,13 +176,14 @@ button:hover {
   }
 }
 
-@keyframes slideInDown {
-  from {
-    opacity: 0;
-    transform: translateY(-30px);
+/* Responsive */
+@media (max-width: 768px) {
+  .login-card {
+    max-width: 90%;
+    padding: 30px 20px;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  .branding h1 {
+    font-size: 2rem;
   }
 }

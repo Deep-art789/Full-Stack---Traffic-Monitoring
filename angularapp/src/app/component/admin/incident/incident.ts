@@ -21,12 +21,15 @@ export class IncidentComponent implements OnInit {
   loading = false;
   error: string | null = null;
   editing = false;
-  editIncident: Partial<Incident> & { reportedBy?: User | null; selectedLocation?: Location | null } = {};
-  newIncident: Partial<Incident> & { reportedBy?: User | null; selectedLocation?: Location | null } = {
+  showAddModal = false;
+  editIncident: Partial<Incident> & { reportedBy?: User | string | null; selectedLocation?: Location | string | null } = {};
+  newIncident: Partial<Incident> & { reportedBy?: string; location?: string } = {
     type: '',
     description: '',
     severity: 'Medium',
-    status: 'Active'
+    status: 'Active',
+    location: '',
+    reportedBy: ''
   };
   incidents: Incident[] = [];
   locations: Location[] = [];
@@ -107,6 +110,39 @@ export class IncidentComponent implements OnInit {
     this.editIncident = {};
   }
 
+  openAddModal(): void {
+    this.showAddModal = true;
+    this.error = null;
+  }
+
+  closeAddModal(): void {
+    this.showAddModal = false;
+    this.error = null;
+    // Reset form
+    this.newIncident = {
+      type: '',
+      description: '',
+      severity: 'Medium',
+      status: 'Active',
+      location: '',
+      reportedBy: ''
+    };
+  }
+
+  getLocationDisplay(location: Location | string): string {
+    if (typeof location === 'string') {
+      return location;
+    }
+    return location?.name || 'N/A';
+  }
+
+  getReportedByDisplay(reportedBy: User | string | undefined): string {
+    if (typeof reportedBy === 'string') {
+      return reportedBy;
+    }
+    return reportedBy?.name || 'N/A';
+  }
+
   startEdit(incident: Incident): void {
     this.selectedIncident = incident;
     this.editing = true;
@@ -148,35 +184,36 @@ export class IncidentComponent implements OnInit {
   }
 
   addIncident(): void {
-    if (this.newIncident.type && this.newIncident.description && this.newIncident.selectedLocation && this.newIncident.reportedBy) {
+    if (this.newIncident.type && this.newIncident.description && this.newIncident.location && this.newIncident.reportedBy) {
       const incidentToCreate: Incident = {
         incidentId: 0,
         type: this.newIncident.type,
         description: this.newIncident.description,
         severity: this.newIncident.severity || 'Medium',
         status: this.newIncident.status || 'Active',
-        location: this.newIncident.selectedLocation,
+        location: this.newIncident.location,
         timestamp: new Date(),
         reportedBy: this.newIncident.reportedBy
       };
-      this.incidentService.createIncident(incidentToCreate).subscribe({
+
+      // Convert Date to ISO string for backend compatibility
+      const incidentData = {
+        ...incidentToCreate,
+        timestamp: incidentToCreate.timestamp.toISOString()
+      };
+
+      this.incidentService.createIncident(incidentData as any).subscribe({
         next: (createdIncident: Incident) => {
           this.incidents.push({ ...createdIncident, timestamp: new Date(createdIncident.timestamp) });
-          this.newIncident = {
-            type: '',
-            description: '',
-            severity: 'Medium',
-            status: 'Active',
-            selectedLocation: null,
-            reportedBy: undefined
-          };
-          this.error = null;
+          this.closeAddModal();
         },
         error: (error) => {
           console.error('Error creating incident:', error);
-          this.error = 'Failed to create incident';
+          this.error = 'Failed to create incident: ' + (error.error?.message || error.message || 'Unknown error');
         }
       });
+    } else {
+      this.error = 'Please fill in all required fields (Type, Description, Location, and Reported By)';
     }
   }
 

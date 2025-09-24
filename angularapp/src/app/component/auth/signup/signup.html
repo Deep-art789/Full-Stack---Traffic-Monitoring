@@ -1,107 +1,72 @@
-<!-- Signup Component Template -->
-
 <div class="signup-container">
+  <div class="background-overlay"></div>
+
   <div class="signup-card">
     <div class="branding">
-      <h1 class="signup-title">Create Account</h1>
-      <p class="signup-subtitle">Join our traffic management system</p>
+      <h1>Create Account</h1>
+      <p>Join TrafficSense and manage traffic effectively.</p>
     </div>
 
-    <form (ngSubmit)="onSubmit()" class="signup-form">
+    <!-- Error Message -->
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <form (ngSubmit)="onSubmit()">
       <div class="form-group">
         <label for="fullName">Full Name</label>
-        <input
-          type="text"
-          id="fullName"
-          [(ngModel)]="signupForm.fullName"
-          name="fullName"
-          placeholder="Enter your full name"
-          class="form-control"
-          style="padding: 12px;"
-          required
-        />
+        <div class="input-wrapper">
+          <span class="input-icon">👤</span>
+          <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" [(ngModel)]="signupForm.fullName" required>
+        </div>
       </div>
 
       <div class="form-group">
         <label for="email">Email</label>
-        <input
-          type="email"
-          id="email"
-          [(ngModel)]="signupForm.email"
-          name="email"
-          placeholder="Enter your email"
-          class="form-control"
-          style="padding: 12px;"
-          required
-        />
+        <div class="input-wrapper">
+          <span class="input-icon">📧</span>
+          <input type="email" id="email" name="email" placeholder="Enter your email" [(ngModel)]="signupForm.email" required>
+        </div>
       </div>
-  <div class="form-group">
-    <label for="phone">Phone Number</label>
-    <input
-      type="tel"
-      id="phone"
-      [(ngModel)]="signupForm.phone"
-      name="phone"
-      placeholder="Enter your phone number"
-      class="form-control"
-      style="padding: 12px;"
-      required
-    />
-  </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <div class="input-wrapper">
+          <span class="input-icon">📱</span>
+          <input type="tel" id="phone" name="phone" placeholder="Enter your phone" [(ngModel)]="signupForm.phone" required>
+        </div>
+      </div>
 
       <div class="form-group">
         <label for="password">Password</label>
-        <input
-          type="password"
-          id="password"
-          [(ngModel)]="signupForm.password"
-          name="password"
-          placeholder="Create a password"
-          class="form-control"
-          style="padding: 12px;"
-          required
-        />
+        <div class="input-wrapper">
+          <span class="input-icon">🔑</span>
+          <input type="password" id="password" name="password" placeholder="Create a password" [(ngModel)]="signupForm.password" required>
+        </div>
       </div>
 
       <div class="form-group">
         <label for="confirmPassword">Confirm Password</label>
-        <input
-          type="password"
-          id="confirmPassword"
-          [(ngModel)]="signupForm.confirmPassword"
-          name="confirmPassword"
-          placeholder="Confirm your password"
-          class="form-control"
-          style="padding: 12px;"
-          required
-        />
+        <div class="input-wrapper">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" [(ngModel)]="signupForm.confirmPassword" required>
+        </div>
       </div>
 
       <div class="form-group checkbox">
-        <label class="checkbox-label">
-          <input
-            type="checkbox"
-            [(ngModel)]="termsAccepted"
-            name="terms"
-          />
-          I accept the <a href="#" class="terms-link">Terms and Conditions</a>
+        <label>
+          <input type="checkbox" [(ngModel)]="termsAccepted" name="terms">
+          I accept the <a href="#">Terms and Conditions</a>
         </label>
       </div>
 
-      <div class="error-message" *ngIf="errorMessage">
-        {{ errorMessage }}
-      </div>
-
-      <button type="submit" class="btn btn-primary btn-full" [disabled]="!termsAccepted || !signupForm.fullName || !signupForm.email || !signupForm.phone || !signupForm.password || (signupForm.password !== signupForm.confirmPassword)">
+      <button type="submit" [disabled]="!termsAccepted || !signupForm.fullName || !signupForm.email || !signupForm.phone || !signupForm.password || (signupForm.password !== signupForm.confirmPassword)">
         Sign Up
       </button>
     </form>
 
     <p class="signup-footer">
-      <a routerLink="/auth/login" (click)="goToLogin()" class="login-link">
-        Already have an account? Log in
-      </a>
+      Already have an account? <a routerLink="/auth/login">Log in</a>
     </p>
   </div>
-  
 </div>

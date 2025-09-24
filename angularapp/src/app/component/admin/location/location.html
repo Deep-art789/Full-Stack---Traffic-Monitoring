@@ -1,90 +1,199 @@
 <div class="location-container">
-  <h1 class="page-title">🌍 Location Management</h1>
+  <div class="header-section">
+    <h1 class="page-title">🌍 Location Management System</h1>
+    <p class="page-subtitle">Manage and monitor traffic locations across the city</p>
+  </div>
 
-  <!-- Filters -->
+  <!-- Enhanced Filters -->
   <div class="filter-bar">
-    <button (click)="applyFilter('all')" [class.active]="filterType === 'all'">All</button>
-    <button (click)="applyFilter('traffic')" [class.active]="filterType === 'traffic'">Traffic Flow</button>
-    <button (click)="applyFilter('sensors')" [class.active]="filterType === 'sensors'">Sensors</button>
-    <button (click)="applyFilter('cameras')" [class.active]="filterType === 'cameras'">Cameras</button>
+    <button (click)="applyFilter('all')" [class.active]="filterType === 'all'" class="filter-btn">
+      <span class="filter-icon">📍</span>
+      All Locations
+    </button>
+    <button (click)="applyFilter('traffic')" [class.active]="filterType === 'traffic'" class="filter-btn">
+      <span class="filter-icon">🚗</span>
+      Traffic Flow
+    </button>
+    <button (click)="applyFilter('sensors')" [class.active]="filterType === 'sensors'" class="filter-btn">
+      <span class="filter-icon">📡</span>
+      Sensors
+    </button>
+    <button (click)="applyFilter('cameras')" [class.active]="filterType === 'cameras'" class="filter-btn">
+      <span class="filter-icon">📹</span>
+      Cameras
+    </button>
   </div>
 
-  <!-- Map Placeholder -->
-  <div class="map-view">
-    <p>🗺️ Interactive Map (Future Integration with Map API)</p>
+  <div class="main-content">
+    <!-- Enhanced Map Placeholder -->
+    <div class="map-section">
+      <div class="map-header">
+        <h3>🗺️ Interactive Map</h3>
+        <div class="map-controls">
+          <button class="map-btn" title="Zoom In">🔍+</button>
+          <button class="map-btn" title="Zoom Out">🔍-</button>
+          <button class="map-btn" title="Current Location">📍</button>
+        </div>
+      </div>
+      <div class="map-view">
+        <div class="map-placeholder">
+          <div class="map-icon">🗺️</div>
+          <p>Interactive Map Integration Ready</p>
+          <small>Future: Google Maps / OpenStreetMap API</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Enhanced Locations Sidebar -->
+    <div class="sidebar-section">
+      <div class="sidebar-header">
+        <h2>📋 Location Management</h2>
+        <div class="stats">
+          <span class="stat-item">Total: {{ locations.length }}</span>
+          <span class="stat-item">Active: {{ locations.length }}</span>
+        </div>
+      </div>
+
+      <!-- Enhanced Add Location Form -->
+      <form #addForm="ngForm" (ngSubmit)="addLocation()" class="add-location-form">
+        <div class="form-section">
+          <h4>➕ Add New Location</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Location Name *</label>
+              <input id="name" [(ngModel)]="newLocation.name" name="name" placeholder="e.g., Main Street Junction" required />
+            </div>
+            <div class="form-group">
+              <label for="roadName">Road Name *</label>
+              <input id="roadName" [(ngModel)]="newLocation.roadName" name="roadName" placeholder="e.g., MG Road" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="latitude">Latitude</label>
+              <input id="latitude" type="number" step="any" [(ngModel)]="newLocation.latitude" name="latitude" placeholder="e.g., 12.9716" />
+            </div>
+            <div class="form-group">
+              <label for="longitude">Longitude</label>
+              <input id="longitude" type="number" step="any" [(ngModel)]="newLocation.longitude" name="longitude" placeholder="e.g., 77.5946" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" [(ngModel)]="newLocation.description" name="description" placeholder="Brief description of this location..." rows="3"></textarea>
+          </div>
+          <button type="submit" [disabled]="!addForm.form.valid || loading" class="submit-btn">
+            <span class="btn-icon">➕</span>
+            {{ loading ? 'Adding...' : 'Add Location' }}
+          </button>
+        </div>
+      </form>
+
+      <!-- Enhanced Location List -->
+      <div class="location-list-section">
+        <h4>📍 Managed Locations ({{ filteredLocations.length }})</h4>
+        <div class="location-list" *ngIf="filteredLocations.length > 0; else noLocations">
+          <div *ngFor="let loc of filteredLocations" class="location-item" (click)="selectLocation(loc)">
+            <div class="location-info">
+              <div class="location-name">{{ loc.name }}</div>
+              <div class="location-road">{{ loc.roadName }}</div>
+              <div class="location-desc" *ngIf="loc.description">{{ loc.description }}</div>
+            </div>
+            <div class="location-coords" *ngIf="loc.latitude && loc.longitude">
+              <small>{{ loc.latitude.toFixed(4) }}, {{ loc.longitude.toFixed(4) }}</small>
+            </div>
+            <div class="location-arrow">▶</div>
+          </div>
+        </div>
+        <ng-template #noLocations>
+          <div class="no-locations">
+            <div class="no-data-icon">📍</div>
+            <p>No locations found</p>
+            <small>Add your first location using the form above</small>
+          </div>
+        </ng-template>
+      </div>
+    </div>
   </div>
 
-  <!-- Locations Sidebar -->
-  <div class="location-sidebar">
-    <h2>Managed Locations</h2>
-    <form #addForm="ngForm" (ngSubmit)="addLocation()">
-      <div class="form-group">
-        <label>Name:</label>
-        <input [(ngModel)]="newLocation.name" name="name" required />
-      </div>
-      <div class="form-group">
-        <label>Road Name:</label>
-        <input [(ngModel)]="newLocation.roadName" name="roadName" required />
-      </div>
-      <div class="form-group">
-        <label>Latitude:</label>
-        <input type="number" [(ngModel)]="newLocation.latitude" name="latitude" />
-      </div>
-      <div class="form-group">
-        <label>Longitude:</label>
-        <input type="number" [(ngModel)]="newLocation.longitude" name="longitude" />
-      </div>
-      <div class="form-group">
-        <label>Description:</label>
-        <textarea [(ngModel)]="newLocation.description" name="description"></textarea>
-      </div>
-      <button type="submit" [disabled]="!addForm.form.valid">Add Location</button>
-    </form>
-  
-    <ul>
-      <li *ngFor="let loc of locations" (click)="selectLocation(loc)">
-        <strong>{{ loc.name }}</strong>
-        <small>{{ loc.roadName }}</small>
-      </li>
-    </ul>
-  </div>
-
-  <!-- Location Details Panel -->
+  <!-- Enhanced Location Details Panel -->
   <div class="details-panel" *ngIf="selectedLocation">
-    <h3>{{ selectedLocation.name }}</h3>
-    <p>{{ selectedLocation.description }}</p>
-    <p><strong>Road Name:</strong> {{ selectedLocation.roadName }}</p>
-    <p><strong>Coordinates:</strong> {{ selectedLocation.latitude }}, {{ selectedLocation.longitude }}</p>
-
-    <div *ngIf="editing" (ngSubmit)="saveEdit()">
-      <div class="form-group">
-        <label>Name:</label>
-        <input [(ngModel)]="editData.name" name="name" required />
-      </div>
-      <div class="form-group">
-        <label>Road Name:</label>
-        <input [(ngModel)]="editData.roadName" name="roadName" required />
-      </div>
-      <div class="form-group">
-        <label>Latitude:</label>
-        <input type="number" [(ngModel)]="editData.latitude" name="latitude" />
-      </div>
-      <div class="form-group">
-        <label>Longitude:</label>
-        <input type="number" [(ngModel)]="editData.longitude" name="longitude" />
-      </div>
-      <div class="form-group">
-        <label>Description:</label>
-        <textarea [(ngModel)]="editData.description" name="description"></textarea>
-      </div>
-      <button type="submit">Save</button>
-      <button type="button" (click)="editing = false">Cancel</button>
+    <div class="panel-header">
+      <h3>{{ selectedLocation.name }}</h3>
+      <button (click)="closeLocationDetails()" class="close-btn">❌</button>
     </div>
 
-    <div *ngIf="!editing" class="actions">
-      <button (click)="editing = true">✏️ Edit</button>
-      <button (click)="removeLocation(selectedLocation.locationId)">🗑️ Remove</button>
-      <button (click)="closeLocationDetails()">❌ Close</button>
+    <div class="panel-content">
+      <div class="location-details">
+        <div class="detail-item">
+          <span class="detail-label">Road Name:</span>
+          <span class="detail-value">{{ selectedLocation.roadName }}</span>
+        </div>
+        <div class="detail-item" *ngIf="selectedLocation.description">
+          <span class="detail-label">Description:</span>
+          <span class="detail-value">{{ selectedLocation.description }}</span>
+        </div>
+        <div class="detail-item" *ngIf="selectedLocation.latitude && selectedLocation.longitude">
+          <span class="detail-label">Coordinates:</span>
+          <span class="detail-value">{{ selectedLocation.latitude.toFixed(6) }}, {{ selectedLocation.longitude.toFixed(6) }}</span>
+        </div>
+      </div>
+
+      <!-- Enhanced Edit Form -->
+      <div *ngIf="editing" class="edit-section">
+        <h4>✏️ Edit Location</h4>
+        <form (ngSubmit)="saveEdit()" class="edit-form">
+          <div class="form-group">
+            <label for="editName">Location Name *</label>
+            <input id="editName" [(ngModel)]="editData.name" name="name" required />
+          </div>
+          <div class="form-group">
+            <label for="editRoadName">Road Name *</label>
+            <input id="editRoadName" [(ngModel)]="editData.roadName" name="roadName" required />
+          </div>
+          <div class="form-group">
+            <label for="editLatitude">Latitude</label>
+            <input id="editLatitude" type="number" step="any" [(ngModel)]="editData.latitude" name="latitude" />
+          </div>
+          <div class="form-group">
+            <label for="editLongitude">Longitude</label>
+            <input id="editLongitude" type="number" step="any" [(ngModel)]="editData.longitude" name="longitude" />
+          </div>
+          <div class="form-group">
+            <label for="editDescription">Description</label>
+            <textarea id="editDescription" [(ngModel)]="editData.description" name="description" rows="3"></textarea>
+          </div>
+          <div class="edit-actions">
+            <button type="submit" class="save-btn">💾 Save Changes</button>
+            <button type="button" (click)="editing = false" class="cancel-btn">❌ Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Enhanced Action Buttons -->
+      <div *ngIf="!editing" class="action-section">
+        <button (click)="editLocation(selectedLocation)" class="action-btn edit-btn">
+          <span class="btn-icon">✏️</span>
+          Edit Location
+        </button>
+        <button (click)="removeLocation(selectedLocation.locationId)" class="action-btn delete-btn">
+          <span class="btn-icon">🗑️</span>
+          Delete Location
+        </button>
+      </div>
     </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div *ngIf="loading" class="loading-overlay">
+    <div class="loading-spinner">⏳</div>
+    <p>Loading locations...</p>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="error" class="error-message">
+    <span class="error-icon">⚠️</span>
+    {{ error }}
+    <button (click)="error = null" class="dismiss-error">×</button>
   </div>
 </div>

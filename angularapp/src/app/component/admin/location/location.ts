@@ -19,7 +19,7 @@ export class LocationComponent implements OnInit {
   error: string | null = null;
   editing = false;
   editData: Partial<Location> = {};
-  newLocation: Partial<Location> = { name: '', roadName: '', latitude: 0, longitude: 0, description: '' };
+  newLocation: Partial<Location> = { name: '', roadName: '', latitude: null, longitude: null, description: '' };
   locations: Location[] = [];
 
   constructor(private locationService: LocationService) {}
@@ -69,7 +69,7 @@ export class LocationComponent implements OnInit {
       this.locationService.createLocation(this.newLocation as Location).subscribe({
         next: (createdLocation: Location) => {
           this.locations.push(createdLocation);
-          this.newLocation = { name: '', roadName: '', latitude: 0, longitude: 0, description: '' };
+          this.newLocation = { name: '', roadName: '', latitude: null, longitude: null, description: '' };
         },
         error: (error) => {
           console.error('Error adding location:', error);

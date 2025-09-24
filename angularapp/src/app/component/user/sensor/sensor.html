@@ -29,7 +29,7 @@
     <tbody>
       <tr *ngFor="let sensor of filteredSensors">
         <td>{{ sensor.sensorId }}</td>
-        <td>{{ sensor.location.name }}</td>
+        <td>{{ sensor.location.name || 'N/A' }}</td>
         <td>{{ sensor.type }}</td>
         <td>{{ sensor.status }}</td>
         <td>{{ sensor.installationDate }}</td>
@@ -49,7 +49,7 @@
     </div>
 
     <div class="details-content">
-      <p><strong>Location:</strong> {{ selectedSensor.location.name }}</p>
+      <p><strong>Location:</strong> {{ selectedSensor.location.name || 'N/A' }}</p>
       <p><strong>Type:</strong> {{ selectedSensor.type }}</p>
       <p><strong>Status:</strong> {{ selectedSensor.status }}</p>
       <p><strong>Installation Date:</strong> {{ selectedSensor.installationDate }}</p>

@@ -8,6 +8,8 @@ export interface Incident {
   severity: string;
   timestamp: Date;
   status: string;
-  location: Location;
-  reportedBy?: User;
+  location: Location | string;
+  reportedBy?: User | string;
+  locationName?: string;
+  reporterName?: string;
 }

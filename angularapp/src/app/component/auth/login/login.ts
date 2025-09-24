@@ -1,8 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -12,30 +11,31 @@ import { Router } from '@angular/router';
   styleUrls: ['./login.css']
 })
 export class LoginComponent {
-  constructor(private router: Router) {}
   loginForm = {
     email: '',
     password: ''
   };
 
-  // On successful login, navigate to dashboard
+  errorMessage: string = '';
+
+  constructor(private router: Router) {}
+
   onSubmit(): void {
-    // Simulate login - replace with actual authentication service
+    if (!this.loginForm.email || !this.loginForm.password) {
+      this.errorMessage = 'Please fill in all fields';
+      return;
+    }
+
+    // Demo logic - replace with real API call
     if (this.loginForm.email === 'admin-login') {
       this.router.navigate(['/admin/auth/login']);
       return;
     }
 
-    if (this.loginForm.email && this.loginForm.password) {
-      // In real app: call authentication service
-      console.log('Logging in with:', this.loginForm);
-      // Navigate to dashboard
-      this.router.navigate(['/user/dashboard']);
-    }
-  }
+    console.log('Logging in with:', this.loginForm);
+    this.errorMessage = '';
 
-  // Navigate to signup
-  goToSignup(): void {
-    // this.router.navigate(['/auth/signup']);
+    // Navigate to dashboard after successful login
+    this.router.navigate(['/user/dashboard']);
   }
 }
